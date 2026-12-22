@@ -7,13 +7,13 @@
 <meta name="description" content="실버 팰리스의 추리 시스템 역기획과, 추리를 맵 탐험으로 넓히는 개선안">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Sans+KR:wght@400;500;700&family=Pinyon+Script&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header class="top">
-  <a class="brand" href="#top"><span class="seal">SP</span>추리로 걷는 도시</a>
+  <a class="brand" href="#top"><span class="seal" aria-hidden="true"></span><span><small>단서판</small>추리로 걷는 도시</span></a>
   <nav aria-label="목차">
     <a href="#why">강점</a>
     <a href="#system">시스템</a>
@@ -30,16 +30,32 @@
 <!-- ───────── 요약 ───────── -->
 <section class="hero">
   <div class="hero-in">
-    <p class="kicker">실버 팰리스 역기획 · 추리 시스템 분석과 탐험 콘텐츠 제안</p>
-    <h1>추리는 사건 안에서만<br>작동한다.</h1>
-    <p class="lead">실버 팰리스가 서브컬처 오픈월드 시장에서 내세울 수 있는 무기는 <b>추리</b>입니다. 그런데 그 추리는 사건 화면 안에서만 작동하고, 도시를 걷는 시간은 상자를 줍는 시간으로 남아 있습니다. 이 문서는 추리를 맵 탐험으로 넓혀 <b>“단서를 쫓는 탐험”</b>으로 바꾸는 방법을 제안합니다.</p>
-    <ol class="summary">
-      <li><span class="ik">강점</span><b>유저가 칭찬한 추리는 ‘직접 고르는 추리’</b><p>결말이 갈리는 기이 사건과 서브 퀘스트에 호평이 몰립니다.</p></li>
-      <li><span class="ik">문제</span><b>맵 탐험 의견의 78%가 불만</b><p>길을 찾기 어려운 것보다, 걷는 동안 생각할 것이 없다는 불만입니다.</p></li>
-      <li><span class="ik">제안</span><b>거리의 미제 사건</b><p>주운 물건의 단서로 다음 장소를 직접 추리하며 도시를 누비는 짧은 사건.</p></li>
-    </ol>
-    <p class="meta">분석 대상: 실버 팰리스 1.0 (Elementa, 2026-12-14 출시) · 유저 의견 132개(90명), 리뷰 기사 9건 · 자료 수집: 2026-12-21~22 · 작성: 최희재</p>
+    <div>
+      <p class="kicker">실버 팰리스 역기획 · 추리 시스템 분석과 탐험 콘텐츠 제안</p>
+      <div class="case-head">
+        <span class="case-icon" aria-hidden="true"></span>
+        <h1>추리는 사건 안에서만<br>작동한다</h1>
+      </div>
+      <div class="cipher" aria-hidden="true"><span>SILVER PALACE</span><i></i><i></i><i></i></div>
+      <p class="lead">실버 팰리스가 서브컬처 오픈월드 시장에서 내세울 수 있는 무기는 <b>추리</b>입니다. 그런데 그 추리는 사건 화면 안에서만 작동하고, 도시를 걷는 시간은 상자를 줍는 시간으로 남아 있습니다. 이 문서는 추리를 맵 탐험으로 넓혀 <b>“단서를 쫓는 탐험”</b>으로 바꾸는 방법을 제안합니다.</p>
+    </div>
+    <div class="hero-photo">
+      <figure class="frame"><img src="img/observe.jpg" alt="시간이 멈춘 사건 현장을 관찰하는 장면"><span class="tag">관찰</span></figure>
+      <span class="strip">시간이 멈춘 사건 현장</span>
+      <div class="memo idx pin">
+        <b>사건 기록</b>
+        <p>분석 대상: 실버 팰리스 1.0 (Elementa, 2026-12-14 출시)</p>
+        <p>자료: 유저 의견 132개(90명), 리뷰 기사 9건</p>
+        <p>수집: 2026-12-21~22</p>
+        <p>작성: 최희재</p>
+      </div>
+    </div>
   </div>
+  <ol class="summary">
+    <li><span class="ik">강점</span><b>유저가 칭찬한 추리는 ‘직접 고르는 추리’</b><p>결말이 갈리는 기이 사건과 서브 퀘스트에 호평이 몰립니다.</p></li>
+    <li><span class="ik">문제</span><b>맵 탐험 의견의 78%가 불만</b><p>길을 찾기 어려운 것보다, 걷는 동안 생각할 것이 없다는 불만입니다.</p></li>
+    <li><span class="ik">제안</span><b>거리의 미제 사건</b><p>주운 물건의 단서로 다음 장소를 직접 추리하며 도시를 누비는 짧은 사건.</p></li>
+  </ol>
 </section>
 
 <!-- ───────── 1. 강점 ───────── -->
@@ -374,22 +390,22 @@
     <h3 class="h3 first">한 단계의 배치 예시</h3>
     <div class="levelwrap">
       <svg class="level" viewBox="0 0 640 380" role="img" aria-label="의심 구역과 정답 지점 배치 예시">
-        <rect width="640" height="380" fill="#efe7d6"/>
-        <g fill="#ddd2bb" stroke="#c9bca0">
+        <rect width="640" height="380" fill="#e2e1e7"/>
+        <g fill="#cbcad3" stroke="#a9a8b6">
           <rect x="30" y="30" width="150" height="110" rx="4"/><rect x="210" y="30" width="120" height="110" rx="4"/>
           <rect x="360" y="30" width="250" height="110" rx="4"/><rect x="30" y="180" width="200" height="90" rx="4"/>
           <rect x="260" y="180" width="140" height="90" rx="4"/><rect x="430" y="180" width="180" height="90" rx="4"/>
         </g>
-        <path d="M0 322 C140 300 260 352 380 326 S560 300 640 322 V380 H0Z" fill="#c6d2db"/>
+        <path d="M0 322 C140 300 260 352 380 326 S560 300 640 322 V380 H0Z" fill="#bcc6d3"/>
         <text x="560" y="360" class="lv-t mute">강변</text>
-        <path d="M195 30 V280 M345 30 V170 M415 180 V280" stroke="#f7f2e6" stroke-width="10"/>
+        <path d="M195 30 V280 M345 30 V170 M415 180 V280" stroke="#f1f0f4" stroke-width="10"/>
         <ellipse cx="500" cy="225" rx="135" ry="80" class="lv-zone"/>
         <ellipse cx="120" cy="300" rx="120" ry="55" class="lv-zone"/>
         <path d="M40 70 C220 20 420 30 600 110" class="lv-fly"/>
         <text x="250" y="22" class="lv-t fly">비행 경로: 구역 테두리만 보임</text>
         <circle cx="300" cy="160" r="9" class="lv-start"/><text x="300" y="140" text-anchor="middle" class="lv-t">물건 발견</text>
         <path d="M300 160 L415 175 L470 232" class="lv-walk"/>
-        <path d="M470 232 l-6 -12 l12 4 z" fill="#3f6f73"/>
+        <path d="M470 232 l-6 -12 l12 4 z" fill="#2a2a31"/>
         <g transform="translate(470,238)"><path d="M0 -12 L3.5 -3.5 L12 -3.5 L5 2 L7.5 11 L0 5.5 L-7.5 11 L-5 2 L-12 -3.5 L-3.5 -3.5Z" class="lv-star"/></g>
         <text x="470" y="272" text-anchor="middle" class="lv-t b">정답: 차고 뒤 골목</text><text x="470" y="288" text-anchor="middle" class="lv-t b sm">착지해야 보임</text>
         <circle cx="110" cy="302" r="8" class="lv-wrong"/><text x="124" y="306" class="lv-t">오답 후보: 부두</text>
@@ -453,13 +469,13 @@
     <div class="d-map">
       <svg viewBox="0 0 600 440" role="img" aria-label="데모 지도: 장소 6곳">
         <defs>
-          <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#2c3550" stroke-width=".6"/></pattern>
+          <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#25242c" stroke-width=".6"/></pattern>
         </defs>
-        <rect width="600" height="440" fill="#151b2e"/>
+        <rect width="600" height="440" fill="#17161c"/>
         <rect width="600" height="440" fill="url(#grid)"/>
-        <path d="M0 360 C120 330 200 400 320 370 S520 330 600 360 V440 H0Z" fill="#1d2b45"/>
+        <path d="M0 360 C120 330 200 400 320 370 S520 330 600 360 V440 H0Z" fill="#1e2330"/>
         <text x="500" y="420" class="river">강변</text>
-        <path d="M60 80 H540 M300 40 V340 M60 240 H540" stroke="#3a4566" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <path d="M60 80 H540 M300 40 V340 M60 240 H540" stroke="#393843" stroke-width="10" fill="none" stroke-linecap="round"/>
         <g id="zones"></g>
         <g id="places"></g>
       </svg>
