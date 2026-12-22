@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>추리로 걷는 도시 | 실버 팰리스 역기획</title>
-<meta name="description" content="실버 팰리스의 추리 시스템 분석과, 추리를 맵 탐험으로 넓히는 개선안">
+<meta name="description" content="실버 팰리스의 추리 시스템 역기획과, 추리를 맵 탐험으로 넓히는 개선안">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -16,30 +16,29 @@
   <a class="brand" href="#top"><span class="seal">SP</span>추리로 걷는 도시</a>
   <nav aria-label="목차">
     <a href="#why">강점</a>
-    <a href="#plays">추리 분석</a>
-    <a href="#voices">유저 반응</a>
-    <a href="#problem">문제 정의</a>
+    <a href="#system">시스템</a>
+    <a href="#plays">평가</a>
+    <a href="#problem">탐험의 문제</a>
     <a href="#proposal">개선안</a>
-    <a href="#demo">직접 해보기</a>
+    <a href="#demo">데모</a>
     <a href="#verify">검증</a>
   </nav>
 </header>
 
 <main id="top">
 
-<!-- ───────── 표지 ───────── -->
+<!-- ───────── 요약 ───────── -->
 <section class="hero">
   <div class="hero-in">
-    <p class="kicker">실버 팰리스 역기획 · 시스템 분석과 개선 제안</p>
+    <p class="kicker">실버 팰리스 역기획 · 추리 시스템 분석과 탐험 콘텐츠 제안</p>
     <h1>추리는 사건 안에서만<br>작동한다.</h1>
     <p class="lead">실버 팰리스가 서브컬처 오픈월드 시장에서 내세울 수 있는 무기는 <b>추리</b>입니다. 그런데 그 추리는 사건 화면 안에서만 작동하고, 도시를 걷는 시간은 상자를 줍는 시간으로 남아 있습니다. 이 문서는 추리를 맵 탐험으로 넓혀 <b>“단서를 쫓는 탐험”</b>으로 바꾸는 방법을 제안합니다.</p>
-    <div class="stats">
-      <div><b>132</b><span>수집한 유저 의견<br>(출시 후 90명)</span></div>
-      <div><b>4곳</b><span>국내외 커뮤니티·<br>평점 사이트</span></div>
-      <div><b>9건</b><span>리뷰 기사·체험기</span></div>
-      <div><b>7 / 9</b><span>추리를 칭찬하며 맵을 말한<br>유저 중 맵에 불만</span></div>
-    </div>
-    <p class="meta">분석 대상: 실버 팰리스 1.0 (Elementa, 2026-12-14 출시) · 자료 수집: 2026-12-21~22 · 작성: 최희재</p>
+    <ol class="summary">
+      <li><span class="ik">강점</span><b>유저가 칭찬한 추리는 ‘직접 고르는 추리’</b><p>결말이 갈리는 기이 사건과 서브 퀘스트에 호평이 몰립니다.</p></li>
+      <li><span class="ik">문제</span><b>맵 탐험 의견의 78%가 불만</b><p>길을 찾기 어려운 것보다, 걷는 동안 생각할 것이 없다는 불만입니다.</p></li>
+      <li><span class="ik">제안</span><b>거리의 미제 사건</b><p>주운 물건의 단서로 다음 장소를 직접 추리하며 도시를 누비는 짧은 사건.</p></li>
+    </ol>
+    <p class="meta">분석 대상: 실버 팰리스 1.0 (Elementa, 2026-12-14 출시) · 유저 의견 132개(90명), 리뷰 기사 9건 · 자료 수집: 2026-12-21~22 · 작성: 최희재</p>
   </div>
 </section>
 
@@ -67,87 +66,156 @@
   </div>
 </section>
 
-<!-- ───────── 2. 추리 플레이 분석 ───────── -->
-<section id="plays" class="sec paper">
+<!-- ───────── 2. 시스템 역기획 ───────── -->
+<section id="system" class="sec paper">
   <p class="num">02</p>
-  <h2>게임 속 추리 플레이 분석</h2>
-  <p class="sub">추리 요소가 들어간 플레이를 모두 찾아, 유저가 <b>직접 결론을 고르는지</b>를 기준으로 나눴습니다. 유저 평가가 좋은 쪽은 분명히 한쪽에 몰려 있습니다.</p>
+  <h2>추리 시스템 역기획</h2>
+  <p class="sub">추리 콘텐츠는 모두 같은 부품을 조합해 만들어집니다. 플레이와 녹화, 개발사 소개를 바탕으로 부품과 흐름을 정리했습니다. 내부 수치는 알 수 없어 구조만 다룹니다.</p>
+
+  <h3 class="h3 first">기본 흐름</h3>
+  <div class="flow" aria-label="추리 기본 흐름">
+    <div class="fnode"><b>사건 발생</b><span>퀘스트·현장 마주침</span></div>
+    <div class="fnode"><b>관찰</b><span>시간 정지, 현장 단서 표시</span></div>
+    <div class="fnode"><b>단서 획득</b><span>단서 보관함에 저장</span></div>
+    <div class="fnode"><b>통찰</b><span>인물·목격자의 기억 읽기</span></div>
+    <div class="fnode"><b>단서판</b><span>단서를 이어 가설 만들기</span></div>
+    <div class="fnode"><b>사고 공간</b><span>사건을 재현해 확인</span></div>
+    <div class="fnode end">
+      <b>결론</b>
+      <span class="branch"><i class="a">정답 하나 → 다음 진행</i><i class="b">고른 결론에 따라 진·가짜 결말</i></span>
+    </div>
+  </div>
+
+  <div class="sysimg">
+    <figure><a class="shot" href="img/sys_observe.jpg" target="_blank"><img src="img/sys_observe.jpg" alt="사건 현장 조사 중 관찰 화면" loading="lazy"></a><figcaption>관찰 · 사건 현장 조사 (0/3)</figcaption></figure>
+    <figure><a class="shot" href="img/sys_insight.jpg" target="_blank"><img src="img/sys_insight.jpg" alt="통찰로 목격자 정보를 읽는 장면" loading="lazy"></a><figcaption>통찰 · 목격자의 기억을 읽음</figcaption></figure>
+    <figure><a class="shot" href="img/sys_board.jpg" target="_blank"><img src="img/sys_board.jpg" alt="단서판에서 단서를 연결하는 화면" loading="lazy"></a><figcaption>단서판 · 단서를 이어 가설을 만듦</figcaption></figure>
+  </div>
+
+  <h3 class="h3">콘텐츠별로 쓰는 부품</h3>
+  <div class="tbl-wrap">
+  <table class="tbl matrix">
+    <thead><tr><th>콘텐츠</th><th>관찰</th><th>통찰</th><th>단서판</th><th>사고 공간</th><th>결론 선택</th><th>어디서</th></tr></thead>
+    <tbody>
+      <tr><th>메인 스토리 추리</th><td>●</td><td>●</td><td>●</td><td>●</td><td class="no">정답 하나</td><td>사건 화면</td></tr>
+      <tr><th>기이 사건 추론</th><td>●</td><td>●</td><td>●</td><td>●</td><td class="yes">진·가짜 결말</td><td>사건 화면</td></tr>
+      <tr><th>서브 퀘스트 분기</th><td>●</td><td></td><td></td><td></td><td class="yes">증거 제시로 결말 분기</td><td>사건 화면</td></tr>
+      <tr><th>연쇄 범죄 <small>개발사 소개 기준</small></th><td>●</td><td></td><td>●</td><td></td><td class="yes">범인 지목</td><td>도시 곳곳</td></tr>
+      <tr class="hl"><th>군중 속 늑대인간 찾기</th><td></td><td>●</td><td></td><td></td><td class="no">없음 → 바로 전투</td><td><b>맵 위</b></td></tr>
+      <tr class="hl"><th>금고 비밀번호</th><td>●</td><td></td><td></td><td></td><td class="no">없음 → 숫자 입력</td><td><b>맵 위</b></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="insight">
+    <p class="ik">구조에서 보이는 것</p>
+    <p>부품은 풍부하지만, <b>‘결론 선택’은 사건 화면 안의 콘텐츠에만</b> 붙어 있습니다. 도시를 걷다 상시 만나는 추리(늑대인간 찾기, 금고)는 관찰 하나만 쓰고 바로 끝납니다. 맵 위의 추리는 가장 얇은 형태로만 존재합니다.</p>
+  </div>
+</section>
+
+<!-- ───────── 3. 추리 플레이 평가 ───────── -->
+<section id="plays" class="sec">
+  <p class="num">03</p>
+  <h2>추리 플레이 평가</h2>
+  <p class="sub">추리 콘텐츠를 유저가 <b>직접 결론을 고르는지</b>를 기준으로 줄 세우고, 유저와 리뷰의 평가를 붙였습니다.</p>
 
   <div class="axis" aria-label="안내형에서 선택형까지의 추리 스펙트럼">
     <div class="axis-bar"><span>게임이 답을 안내</span><span>유저가 결론을 고름</span></div>
     <div class="axis-items">
-      <span style="left:6%">메인 스토리 추리</span>
-      <span style="left:22%" class="lo">관찰·통찰</span>
-      <span style="left:38%">군중 속 늑대인간 찾기</span>
-      <span style="left:55%" class="lo">금고 비밀번호</span>
-      <span style="left:70%">서브 퀘스트 분기</span>
+      <span style="left:7%">메인 스토리 추리</span>
+      <span style="left:23%" class="lo">관찰·통찰</span>
+      <span style="left:39%">군중 속 늑대인간 찾기</span>
+      <span style="left:55%" class="lo">금고·연쇄 범죄</span>
+      <span style="left:71%">서브 퀘스트 분기</span>
       <span style="left:88%" class="lo hot">기이 사건 추론</span>
     </div>
   </div>
 
   <div class="plays">
     <article class="play">
-      <a class="shot" href="img/observe.jpg" target="_blank"><img src="img/observe.jpg" alt="시간이 멈춘 현장에서 인물을 살펴보는 장면" loading="lazy"></a>
-      <p class="cap">시간이 멈춘 현장. 인물과 물건을 살펴 단서를 모은다</p>
+      <a class="shot" href="img/board.jpg" target="_blank"><img src="img/board.jpg" alt="단서판 화면" loading="lazy"></a>
+      <h3>메인 스토리 추리</h3>
+      <p class="what">단서판과 사고 공간으로 사건을 정리하지만, 정답은 하나로 정해져 있습니다.</p>
+      <p class="eval"><b>강점</b> 생각을 눈에 보이는 구조로 만들어 줍니다.<br><b>한계</b> 정답을 받아들이기만 하게 되어 “자동 추리”라는 비판을 받았습니다.</p>
+    </article>
+    <article class="play">
+      <a class="shot" href="img/observe.jpg" target="_blank"><img src="img/observe.jpg" alt="시간이 멈춘 현장" loading="lazy"></a>
       <h3>관찰 · 통찰</h3>
-      <p class="what">시간을 멈추고 현장의 단서를 찾거나, 인물을 훑어 정체를 알아냅니다.</p>
+      <p class="what">시간을 멈추고 현장의 단서를 찾거나, 인물을 훑어 기억과 정체를 읽습니다.</p>
       <p class="eval"><b>강점</b> 탐정 판타지를 가장 직접 주는 장치. 고전 탐정물의 ‘한눈에 꿰뚫어 보기’를 조작으로 옮겼습니다.<br><b>한계</b> 단서가 눈 아이콘으로 크게 표시되어 찾는 과정이 단순하다는 평가가 있습니다.</p>
     </article>
     <article class="play">
-      <a class="shot" href="img/board.jpg" target="_blank"><img src="img/board.jpg" alt="단서판의 핵심 추론 완료 화면" loading="lazy"></a>
-      <p class="cap">단서판. 모은 단서를 이어 ‘핵심 추론’을 완성한다</p>
-      <h3>단서판 · 사고 공간</h3>
-      <p class="what">모은 단서를 배치해 가설을 세우고, 사고 공간에서 사건을 재현합니다.</p>
-      <p class="eval"><b>강점</b> 생각을 눈에 보이는 구조로 만들어 줍니다.<br><b>한계</b> 메인 스토리에서는 정답만 받아들이게 되어 “자동 추리”라는 비판을 받았습니다.</p>
+      <a class="shot" href="img/crowd.jpg" target="_blank"><img src="img/crowd.jpg" alt="군중 속 NPC를 훑으며 성격 태그가 표시되는 장면" loading="lazy"></a>
+      <h3>군중 속 늑대인간 찾기</h3>
+      <p class="what">거리의 군중을 훑으면 인물마다 성격 태그가 뜨고, 위장한 괴물을 찾아 제압합니다.</p>
+      <p class="eval"><b>강점</b> 맵 위에서 반복되는 유일한 추리 콘텐츠입니다.<br><b>한계</b> 스캔하고 바로 전투로 끝나, “추리의 재미를 주지 않는다”는 리뷰가 있습니다.</p>
+    </article>
+    <article class="play">
+      <a class="shot" href="img/safe.jpg" target="_blank"><img src="img/safe.jpg" alt="금고 비밀번호 힌트가 적힌 메모" loading="lazy"></a>
+      <h3>금고 · 연쇄 범죄</h3>
+      <p class="what">주변 메모로 금고 비밀번호를 풀거나, 단서 하나로 이어진 사건을 거슬러 올라갑니다.</p>
+      <p class="eval"><b>강점</b> 맵 위에서 생각하게 만드는 드문 장치입니다.<br><b>한계</b> 금고는 메모가 숫자를 거의 그대로 알려 줘, 추리라기보다 읽기에 가깝습니다.</p>
+    </article>
+    <article class="play">
+      <div class="shot diagram" aria-label="증거 제시에 따라 결말이 갈리는 구조">
+        <div class="dg"><span class="q">어떤 증거를 내밀까?</span><div class="dg-row"><span>증거 A</span><i>→</i><span class="ok">결말 1</span></div><div class="dg-row"><span>증거 B</span><i>→</i><span>결말 2</span></div></div>
+      </div>
+      <h3>서브 퀘스트 분기</h3>
+      <p class="what">일부 서브 퀘스트는 증거를 어떻게 제시하느냐에 따라 결말이 달라집니다. 예: 개 독살 사건.</p>
+      <p class="eval"><b>강점</b> “사이드도 정통 추리물 느낌”이라는 반응. 메인보다 서브 추리의 평가가 좋습니다.<br><b>한계</b> 어떤 퀘스트가 분기형인지 미리 알기 어렵습니다.</p>
     </article>
     <article class="play hot">
-      <a class="shot" href="img/strange.jpg" target="_blank"><img src="img/strange.jpg" alt="기이 사건 추론 화면, 되살아난 시체의 수수께끼" loading="lazy"></a>
-      <p class="cap">기이 사건 추론: 되살아난 시체의 수수께끼</p>
+      <a class="shot" href="img/strange.jpg" target="_blank"><img src="img/strange.jpg" alt="기이 사건 추론 화면" loading="lazy"></a>
       <h3>기이 사건 추론</h3>
-      <p class="what">단서 조합에 따라 진엔딩과 가짜 엔딩이 갈립니다. 예: 되살아난 시체(결말 3개).</p>
-      <p class="eval"><b>강점</b> 틀릴 수 있어서 맞혔을 때의 쾌감이 있습니다. 국내외 유저와 기사 모두에서 가장 칭찬받은 추리입니다.<br><b>한계</b> 수가 적고, 사건 화면 안에서만 진행됩니다.</p>
+      <p class="what">단서 조합에 따라 진결말과 가짜 결말이 갈립니다. 예: 되살아난 시체(결말 3개).</p>
+      <p class="eval"><b>강점</b> 틀릴 수 있어서 맞혔을 때 쾌감이 있습니다. 유저와 기사 모두에서 가장 칭찬받은 추리입니다.<br><b>한계</b> 수가 적고, 사건 화면 안에서만 진행됩니다.</p>
     </article>
-    <article class="play">
-      <div class="shot todo">녹화에 없음 · 추가 캡처 필요</div>
-      <h3>서브 퀘스트 분기</h3>
-      <p class="what">일부 서브 퀘스트는 증거를 어떻게 제시하느냐에 따라 엔딩이 달라집니다. 예: 개 독살 사건.</p>
-      <p class="eval"><b>강점</b> “사이드도 정통 추리물 느낌”이라는 반응. 메인보다 서브 추리 평가가 좋다는 근거입니다.<br><b>한계</b> 어떤 퀘스트가 분기형인지 미리 알기 어렵습니다.</p>
-    </article>
-    <article class="play">
-      <a class="shot" href="img/crowd.jpg" target="_blank"><img src="img/crowd.jpg" alt="군중 속 NPC를 훑으며 성격 태그가 표시되는 장면" loading="lazy"></a>
-      <p class="cap">거리의 군중을 훑으면 인물마다 성격 태그가 뜬다</p>
-      <h3>군중 속 늑대인간 찾기</h3>
-      <p class="what">거리의 NPC를 관찰해 사람으로 위장한 괴물을 찾아 제압합니다.</p>
-      <p class="eval"><b>강점</b> 추리가 맵에 나와 있는 유일한 반복 콘텐츠입니다.<br><b>한계</b> 스캔하고 바로 전투로 끝나, “추리의 재미를 주지 않는다”는 리뷰가 있습니다.</p>
-    </article>
-    <article class="play">
-      <a class="shot" href="img/safe.jpg" target="_blank"><img src="img/safe.jpg" alt="자료실 순경의 메모, 금고 비밀번호 힌트" loading="lazy"></a>
-      <p class="cap">금고 비밀번호 힌트가 적힌 메모</p>
-      <h3>금고 · 연쇄 범죄</h3>
-      <p class="what">주변 단서로 금고 비밀번호를 풀거나, 단서 하나로 이어진 사건을 거슬러 올라갑니다.</p>
-      <p class="eval"><b>강점</b> 맵 위에서 생각하게 만드는 드문 장치입니다.<br><b>한계</b> 금고는 테스트 때 숫자를 거의 그대로 알려준다는 의견이 있었고, 연쇄 범죄는 <span class="mark">직접 플레이로 확인 필요</span>.</p>
-    </article>
+  </div>
+
+  <div class="two voices">
+    <div class="chart">
+      <h3>추리에 대한 유저 의견 43개</h3>
+      <div class="bar-row"><span class="lab">추리</span><div class="bar"><i class="pos" style="width:58%">긍정 25</i><i class="neg" style="width:42%">부정 18</i></div></div>
+      <div class="hbar sm"><span>안내 과다</span><i style="width:56%">10</i></div>
+      <div class="hbar sm"><span>추리 비중·깊이 부족</span><i style="width:39%">7</i></div>
+      <div class="hbar sm"><span>진행 불편</span><i style="width:6%">1</i></div>
+      <p class="note">부정 의견은 추리 자체가 아니라 <b>답을 알려 주는 추리</b>를 향합니다.</p>
+    </div>
+    <div class="quotes one">
+      <blockquote><p>메인의 탐정 파트는 손을 너무 잡아 준다. 서브 콘텐츠는 이 점이 낫다.</p><cite>레제테라 · 12-18 · 번역 요약</cite></blockquote>
+      <blockquote><p>“유저가 생각하고 선택할 수 있는 상황이 없었다.”</p><cite>파이낸셜투데이 리뷰 · 12-18</cite></blockquote>
+      <blockquote><p>추리로 진행하는 서브는 신선한데, 추리와 상관없는 할거리는 재미가 없다.</p><cite>루리웹 · 12-14 · 요약</cite></blockquote>
+    </div>
   </div>
 
   <div class="insight">
     <p class="ik">발견</p>
-    <p>유저가 칭찬한 추리는 <b>틀릴 수 있고, 결론을 직접 고르는</b> 기이 사건과 서브 퀘스트에 몰려 있습니다. 반대로 맵 위의 추리(늑대인간 찾기)는 가장 안내형에 가깝습니다. <b>살려야 할 것은 ‘추리’ 전체가 아니라 ‘직접 고르는 추리’입니다.</b></p>
+    <p>유저가 칭찬한 추리는 <b>틀릴 수 있고, 결론을 직접 고르는</b> 기이 사건과 서브 퀘스트에 몰려 있습니다. 반대로 맵 위의 추리는 가장 안내형에 가깝습니다. <b>살려야 할 것은 ‘추리’ 전체가 아니라 ‘직접 고르는 추리’입니다.</b></p>
   </div>
 </section>
 
-<!-- ───────── 3. 유저 반응 ───────── -->
-<section id="voices" class="sec">
-  <p class="num">03</p>
-  <h2>유저는 무엇을 말했나</h2>
-  <p class="sub">출시 후 1주일 동안 국내외 커뮤니티의 추리·맵 탐험 의견 132개를 모아 분류했습니다. 같은 사람의 같은 의견은 하나로 셌습니다.</p>
+<!-- ───────── 4. 탐험의 문제 ───────── -->
+<section id="problem" class="sec paper">
+  <p class="num">04</p>
+  <h2>그런데 탐험은 루즈하다</h2>
+  <p class="sub">추리가 사건 화면 안에 머무는 동안, 도시를 걷는 시간은 다른 장치로 채워져 있습니다.</p>
 
-  <div class="two">
+  <div class="evidence">
+    <figure>
+      <a class="shot" href="img/puzzle.jpg" target="_blank"><img src="img/puzzle.jpg" alt="큐브를 들고 옮기는 운반 퍼즐" loading="lazy"></a>
+      <figcaption><b>반복되는 장치</b> 큐브를 들어 옮기는 운반 퍼즐. 다른 구역에서도 같은 구조가 다시 나옵니다.</figcaption>
+    </figure>
+    <figure>
+      <a class="shot" href="img/flying.jpg" target="_blank"><img src="img/flying.jpg" alt="날개 달린 탈것으로 도시 위를 나는 장면" loading="lazy"></a>
+      <figcaption><b>건너뛰는 탐험</b> 비행 탈것으로 도시 위를 가로지르면 거리의 장치를 지나치게 됩니다.</figcaption>
+    </figure>
+  </div>
+
+  <div class="two" style="margin-top:28px">
     <div class="chart">
-      <h3>주제별 긍정·부정</h3>
-      <div class="bar-row"><span class="lab">추리</span><div class="bar"><i class="pos" style="width:58%">25</i><i class="neg" style="width:42%">18</i></div></div>
-      <div class="bar-row"><span class="lab">맵 탐험</span><div class="bar"><i class="pos" style="width:22%">18</i><i class="neg" style="width:78%">65</i></div></div>
-      <p class="legend"><i class="pos"></i>긍정 <i class="neg"></i>부정 · 중립 6개 제외</p>
-      <p class="note">추리는 칭찬이 더 많고, 맵 탐험은 불만이 네 배 가까이 많습니다.</p>
+      <h3>맵 탐험에 대한 유저 의견 83개</h3>
+      <div class="bar-row"><span class="lab">맵 탐험</span><div class="bar"><i class="pos" style="width:22%">18</i><i class="neg" style="width:78%">부정 65</i></div></div>
+      <p class="legend"><i class="pos"></i>긍정 <i class="neg"></i>부정</p>
+      <p class="note">추리는 칭찬이 더 많지만, 맵 탐험은 불만이 네 배 가까이 많습니다.</p>
     </div>
     <div class="chart">
       <h3>추리를 좋아하는 유저도 탐험은 아쉬워한다</h3>
@@ -156,50 +224,20 @@
         <div style="width:62%"><b>9명</b> 그중 맵도 언급</div>
         <div style="width:48%" class="hot"><b>7명</b> 그중 맵에 불만</div>
       </div>
-      <p class="note">추리의 재미를 아는 유저조차 도시를 걷는 시간은 지루하다고 느낍니다. 개선안이 노리는 지점입니다.</p>
+      <p class="note">추리의 재미를 아는 유저조차 도시를 걷는 시간은 지루하다고 느낍니다.</p>
     </div>
   </div>
 
-  <div class="quotes">
-    <blockquote><p>추리로 진행하는 서브는 신선한데, 추리와 상관없는 할거리는 재미가 없다.</p><cite>루리웹 · 12-14 · 요약</cite></blockquote>
-    <blockquote><p>범죄 흔적을 발견해서 추적하는 것도 있으면 도시가 살아 있다는 느낌이 강할 것 같다.</p><cite>루리웹 · 12-18 · 요약</cite></blockquote>
-    <blockquote><p>메인의 탐정 파트는 손을 너무 잡아 준다. 서브 콘텐츠는 이 점이 낫다.</p><cite>레제테라 · 12-18 · 번역 요약</cite></blockquote>
-    <blockquote><p>“유저가 생각하고 선택할 수 있는 상황이 없었다.”</p><cite>파이낸셜투데이 리뷰 · 12-18</cite></blockquote>
-  </div>
+  <blockquote class="wide"><p>범죄 흔적을 발견해서 추적하는 것도 있으면 도시가 살아 있다는 느낌이 강할 것 같다.</p><cite>루리웹 · 12-18 · 요약</cite></blockquote>
 
-  <details class="more">
-    <summary>조사 방법과 출처 보기</summary>
-    <table class="tbl">
-      <thead><tr><th>출처</th><th>의견</th><th>사람</th><th>성격</th></tr></thead>
-      <tbody>
-        <tr><td>루리웹</td><td>91</td><td>64</td><td>국내 게임 커뮤니티</td></tr>
-        <tr><td>레제테라</td><td>25</td><td>17</td><td>해외 게임 포럼(영어)</td></tr>
-        <tr><td>메타크리틱</td><td>12</td><td>7</td><td>해외 평점 사이트</td></tr>
-        <tr><td>TapTap</td><td>4</td><td>2</td><td>해외 모바일 스토어</td></tr>
-      </tbody>
-    </table>
-    <ul class="small">
-      <li>수집 기간: 2026-12-21~22 (출시 후 약 1주일). 공개 검색에 나온 글에서 추리·맵 의견만 골랐으므로 무작위 표본이 아닙니다. 숫자는 “전체 유저의 비율”이 아니라 “수집한 의견 중 몇 개”로 읽어 주세요.</li>
-      <li>리뷰 기사 9건(파이낸셜투데이, 게임인사이트, 게임메카 등)은 유저 집계와 따로 셌습니다.</li>
-      <li>디시인사이드, 아카라이브, 에펨코리아, 레딧 등은 자동 수집을 막고 있어 포함하지 못했습니다. 서브컬처 전문 커뮤니티의 반응이 빠진 것이 이 조사의 한계입니다.</li>
-      <li>모든 인용은 원문 확인 후 요약했고, 작성자 닉네임은 기록하지 않았습니다.</li>
-    </ul>
-  </details>
-</section>
-
-<!-- ───────── 4. 문제 정의 ───────── -->
-<section id="problem" class="sec paper">
-  <p class="num">04</p>
-  <h2>맵 탐험의 문제를 둘로 나누기</h2>
-  <p class="sub">맵 불만 65개를 원인별로 나눴습니다. 개발사가 이미 고치고 있는 것은 빼고, <b>추리로 풀 수 있는 것</b>만 개선안의 범위로 잡았습니다.</p>
-
+  <h3 class="h3">불만 65개를 원인별로 나누기</h3>
   <div class="split">
     <div class="side muted">
-      <h3>개발사가 고치는 중 <small>12-19 스튜디오 편지</small></h3>
+      <h3>개발사가 고치는 중 <small>12-19 스튜디오 편지 · 범위에서 제외</small></h3>
       <div class="hbar"><span>이동·조작 불편</span><i style="width:90%">18</i></div>
       <div class="hbar"><span>지도·길 찾기 불편</span><i style="width:75%">15</i></div>
       <div class="hbar"><span>조작·퍼즐 안내 부족</span><i style="width:25%">5</i></div>
-      <p class="small">말 조작감, 미니맵 표시, 우체통 위치 표시, 수수께끼 안내 개선이 예고됐습니다. → 이 문서의 범위에서 제외</p>
+      <p class="small">말 조작감, 미니맵 표시, 우체통 위치 표시, 수수께끼 안내 개선이 예고됐습니다.</p>
     </div>
     <div class="side hot">
       <h3>추리로 풀 것 <small>이 문서의 범위</small></h3>
@@ -216,45 +254,163 @@
     <p class="big">도시는 아름답지만, 걷는 동안 <b>생각할 것</b>이 없다.</p>
     <p>탐험의 보상이 상자와 재화에 머물러, 추리라는 고유한 재미가 탐험 시간에는 쓰이지 않습니다. 말의 비행이 생긴 뒤에는 길을 고민할 필요마저 줄었습니다.</p>
   </div>
-
-  <div class="evidence">
-    <figure>
-      <a class="shot" href="img/puzzle.jpg" target="_blank"><img src="img/puzzle.jpg" alt="큐브를 들고 옮기는 운반 퍼즐" loading="lazy"></a>
-      <figcaption><b>반복되는 장치</b> 큐브를 들어 옮기는 운반 퍼즐. 녹화에서도 다른 구역에서 같은 구조가 다시 나왔다.</figcaption>
-    </figure>
-    <figure>
-      <a class="shot" href="img/flying.jpg" target="_blank"><img src="img/flying.jpg" alt="날개 달린 탈것으로 도시 위를 나는 장면" loading="lazy"></a>
-      <figcaption><b>건너뛰는 탐험</b> 비행 탈것으로 도시 위를 가로지르면 거리의 장치를 지나치게 된다.</figcaption>
-    </figure>
-  </div>
-  <div class="todo-block">
-    <p class="ik">직접 채울 부분</p>
-    <p>위 장면이 실제로 어떻게 지루했는지 한두 줄(몇 번째 반복이었는지, 무엇을 건너뛰었는지).</p>
-  </div>
 </section>
 
 <!-- ───────── 5. 개선안 ───────── -->
 <section id="proposal" class="sec">
   <p class="num">05</p>
   <h2>개선안: 거리의 미제 사건</h2>
-  <p class="sub">탐험 중 발견한 수상한 물건에서 시작해, <b>다음 장소를 직접 추리하며</b> 도시를 누비는 짧은 사건입니다. 기이 사건의 ‘직접 고르는 추리’를 맵 위로 옮깁니다.</p>
+
+  <div class="bridge">
+    <div><p class="ik">03에서 찾은 강점</p><p>유저는 <b>직접 고르는 추리</b>를 좋아한다</p></div>
+    <i>+</i>
+    <div><p class="ik">04에서 찾은 문제</p><p>걷는 동안 <b>생각할 것</b>이 없다</p></div>
+    <i>=</i>
+    <div class="hot"><p class="ik">제안</p><p><b>다음 장소를 직접 추리하며</b> 도시를 누비는 짧은 사건</p></div>
+  </div>
 
   <ol class="loop">
     <li><b>발견</b><span>거리에서 수상한 물건을 줍는다</span></li>
     <li><b>관찰</b><span>시간을 멈추고 물건의 특징을 읽는다</span></li>
     <li><b>장소 추리</b><span>특징과 맞는 장소를 지도에서 고른다</span></li>
-    <li><b>단서판</b><span>단서 3개로 작은 결론을 낸다</span></li>
+    <li><b>단서판</b><span>단서 3개로 결론을 직접 고른다</span></li>
     <li><b>도시 변화</b><span>거리의 NPC와 풍경이 바뀐다</span></li>
   </ol>
 
   <h3 class="h3">설계 원칙과 근거</h3>
   <div class="rules">
-    <article><h4>정답 위치는 숨기고, 의심 구역은 넓게 보여준다</h4><p>지도·길 찾기 불만이 15명입니다. 표시를 다 없애면 헤매기만 합니다. 후보 구역만 넓게 칠하고, 막히면 단계별 힌트를 엽니다.</p><p class="why">근거: 지도 불만 15명, 우체통 여는 법을 몰랐다는 5명</p></article>
+    <article><h4>정답 위치는 숨기고, 의심 구역은 넓게 보여준다</h4><p>표시를 다 없애면 헤매기만 합니다. 후보 구역만 넓게 칠하고, 막히면 단계별 힌트를 엽니다.</p><p class="why">근거: 지도 불만 15명, 우체통 여는 법을 몰랐다는 5명</p></article>
     <article><h4>틀린 장소도 정보를 준다</h4><p>틀린 곳에 가면 “여기는 아니다, 이유는 이것”을 알려 후보를 좁힙니다. 틀려도 손해가 아니라 추리의 재료가 됩니다.</p><p class="why">근거: 기이 사건의 ‘틀릴 수 있는 재미’에 대한 호평</p></article>
-    <article><h4>비행만으로는 단서를 얻지 못하게</h4><p>단서는 골목, 실내, 지붕 밑처럼 내려서 살펴야 보이는 곳에 둡니다. 비행은 이동 수단으로 남고 탐험을 대신하지 않습니다.</p><p class="why">근거: 비행으로 탐험이 단순해졌다는 6명</p></article>
-    <article><h4>안내하지 말고 고르게 한다</h4><p>메인 추리처럼 결론을 대신 말해 주지 않습니다. 단서판의 마지막 결론은 유저가 직접 고르고, 결과가 달라집니다.</p><p class="why">근거: 안내 과다 불만 10명, 국내외·언론 공통</p></article>
-    <article><h4>화면을 바꾸지 않는다</h4><p>장소 추리는 필드에서 바로 이어집니다. 단서판도 작게 열려, 로딩과 화면 전환이 탐험의 흐름을 끊지 않게 합니다.</p><p class="why">근거: 잦은 로딩 불만(리뷰 기사)</p></article>
+    <article><h4>비행만으로는 단서를 얻지 못하게</h4><p>단서는 골목, 실내, 지붕 밑처럼 내려서 살펴야 보이는 곳에 둡니다. 비행은 이동 수단으로 남습니다.</p><p class="why">근거: 비행으로 탐험이 단순해졌다는 6명</p></article>
+    <article><h4>안내하지 말고 고르게 한다</h4><p>결론을 대신 말해 주지 않습니다. 단서판의 마지막 결론은 유저가 직접 고르고, 결과가 달라집니다.</p><p class="why">근거: 안내 과다 불만 10명, 국내외·언론 공통</p></article>
+    <article><h4>화면을 바꾸지 않는다</h4><p>장소 추리는 필드에서 바로 이어집니다. 단서판도 작게 열려 로딩과 화면 전환이 흐름을 끊지 않습니다.</p><p class="why">근거: 잦은 로딩 불만(리뷰 기사)</p></article>
     <article><h4>보상은 상자보다 이야기로</h4><p>사건을 풀면 거리의 모습이 바뀌고, 수집 기록에 사건이 남습니다. 재화 보상은 기존 상자 수준을 유지합니다.</p><p class="why">근거: 상자 대신 비밀번호 풀기를 원한 의견, 보상 부족 2명</p></article>
+  </div>
+
+  <!-- 규칙 -->
+  <div class="layer">
+    <p class="layer-tag"><span>A</span>규칙 · 시스템</p>
+    <h3 class="h3 first">한 단계의 판정 흐름</h3>
+    <div class="flow tight" aria-label="장소 추리 판정 흐름">
+      <div class="fnode"><b>물건 관찰</b><span>특징 3개 공개</span></div>
+      <div class="fnode"><b>의심 구역 표시</b><span>후보 2~3곳을 넓게</span></div>
+      <div class="fnode"><b>장소 선택</b><span>걸어서 이동·조사</span></div>
+      <div class="fnode end">
+        <b>판정</b>
+        <span class="branch"><i class="a">맞음 → 단서 획득, 다음 단계</i><i class="b">틀림 → 이유를 알려 주고 후보 제외</i></span>
+      </div>
+    </div>
+
+    <div class="two">
+      <div>
+        <h4 class="h4">규칙 값 <small>제안 수치, 테스트로 조정</small></h4>
+        <table class="tbl">
+          <tbody>
+            <tr><th>사건당 단계</th><td>3단계 + 결론. 한 사건 10~15분</td></tr>
+            <tr><th>단계당 후보 장소</th><td>2~3곳. 정답 1곳 + 그럴듯한 오답</td></tr>
+            <tr><th>힌트</th><td>오답 2회: 특징 하나 강조 / 오답 4회: 후보를 1곳으로 좁힘</td></tr>
+            <tr><th>결론</th><td>단서 3개로 3지선다. 틀리면 가짜 결말을 본 뒤 다시 고를 수 있음</td></tr>
+            <tr><th>실패 페널티</th><td>없음. 진결말에만 추가 보상</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h4 class="h4">예외 처리</h4>
+        <table class="tbl">
+          <tbody>
+            <tr><th>비행 중 구역 진입</th><td>구역 테두리만 보임. 단서 지점은 착지해야 조사 가능</td></tr>
+            <tr><th>사건 도중 이탈</th><td>진행 단계와 단서는 단서판에 저장. 언제든 이어서 진행</td></tr>
+            <tr><th>메인 퀘스트와 장소 겹침</th><td>메인 진행 중에는 해당 구역 사건을 잠시 숨김</td></tr>
+            <tr><th>물건을 여러 개 주움</th><td>진행 중 사건은 1개. 나머지는 단서판 ‘미제’ 칸에 보관</td></tr>
+            <tr><th>해결한 장소 재방문</th><td>바뀐 NPC가 사건 후일담 대사를 함</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 사건 -->
+  <div class="layer">
+    <p class="layer-tag"><span>B</span>사건 · 콘텐츠</p>
+    <h3 class="h3 first">사건 예시: 멈춘 회중시계</h3>
+    <p class="sub">아래 데모에서 직접 플레이할 수 있는 사건입니다. 장소와 이야기는 예시로 지어낸 것입니다.</p>
+    <div class="tbl-wrap">
+    <table class="tbl case">
+      <thead><tr><th>단계</th><th>주운 단서와 특징</th><th>의심 구역</th><th>정답</th><th>오답에서 얻는 정보</th></tr></thead>
+      <tbody>
+        <tr><th>1</th><td>멈춘 회중시계: 기계유 얼룩, 그을음과 석탄 냄새, ‘제3 정비조’ 각인</td><td>기름을 많이 쓰는 곳</td><td>철도 차고</td><td>부두: 기름에 비린내가 섞여 있고 그을음이 설명되지 않음</td></tr>
+        <tr><th>2</th><td>찢긴 공연 전단: 잉크가 덜 마름, 거꾸로 찍힌 활자, ‘…시 15분 개막’</td><td>종이와 공연에 관계된 곳</td><td>인쇄소 골목</td><td>극장가: 게시판 전단은 잉크가 다 마름. 찍은 곳을 먼저 찾아야 함</td></tr>
+        <tr><th>3</th><td>시계가 멈춘 4시 15분 = 공연 개막 시간, 정비조 단체 예약</td><td>지금 사람이 모이는 곳</td><td>극장가</td><td>시계탑 광장: 시계탑은 정상 작동. 멈춘 시간은 공연과 맞음</td></tr>
+        <tr class="hl"><th>결론</th><td colspan="4">시계의 주인은? ① 극장 배우 ② 인쇄소 주인 ③ <b>제3 정비조의 정비공</b> → 차고 앞에 정비조 NPC, 극장에 새 포스터</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="two">
+      <div>
+        <h4 class="h4">발생 규칙</h4>
+        <ul class="check">
+          <li><b>장소</b> 구역마다 사건 5~6개. 랜드마크(간판, 시계탑, 강변)와 연결되는 사건만 배치</li>
+          <li><b>주기</b> 하루 1개까지 새 물건 발견. 주간 임무와 묶지 않음</li>
+          <li><b>입구</b> 기존 상자 자리 일부를 ‘수상한 물건’으로 교체해, 양은 늘리지 않음</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="h4">보상</h4>
+        <table class="tbl">
+          <tbody>
+            <tr><th>진결말</th><td>거리 변화 + 사건 기록 + 기존 상자 수준 재화</td></tr>
+            <tr><th>가짜 결말</th><td>사건 기록에 ‘가짜 결말’ 페이지. 다시 도전 가능</td></tr>
+            <tr><th>구역 사건 모두 해결</th><td>그 구역의 숨은 이야기(일화) 해금</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 공간 -->
+  <div class="layer">
+    <p class="layer-tag"><span>C</span>공간 · 레벨</p>
+    <h3 class="h3 first">한 단계의 배치 예시</h3>
+    <div class="levelwrap">
+      <svg class="level" viewBox="0 0 640 380" role="img" aria-label="의심 구역과 정답 지점 배치 예시">
+        <rect width="640" height="380" fill="#efe7d6"/>
+        <g fill="#ddd2bb" stroke="#c9bca0">
+          <rect x="30" y="30" width="150" height="110" rx="4"/><rect x="210" y="30" width="120" height="110" rx="4"/>
+          <rect x="360" y="30" width="250" height="110" rx="4"/><rect x="30" y="180" width="200" height="90" rx="4"/>
+          <rect x="260" y="180" width="140" height="90" rx="4"/><rect x="430" y="180" width="180" height="90" rx="4"/>
+        </g>
+        <path d="M0 322 C140 300 260 352 380 326 S560 300 640 322 V380 H0Z" fill="#c6d2db"/>
+        <text x="560" y="360" class="lv-t mute">강변</text>
+        <path d="M195 30 V280 M345 30 V170 M415 180 V280" stroke="#f7f2e6" stroke-width="10"/>
+        <ellipse cx="500" cy="225" rx="135" ry="80" class="lv-zone"/>
+        <ellipse cx="120" cy="300" rx="120" ry="55" class="lv-zone"/>
+        <path d="M40 70 C220 20 420 30 600 110" class="lv-fly"/>
+        <text x="250" y="22" class="lv-t fly">비행 경로: 구역 테두리만 보임</text>
+        <circle cx="300" cy="160" r="9" class="lv-start"/><text x="300" y="140" text-anchor="middle" class="lv-t">물건 발견</text>
+        <path d="M300 160 L415 175 L470 232" class="lv-walk"/>
+        <path d="M470 232 l-6 -12 l12 4 z" fill="#3f6f73"/>
+        <g transform="translate(470,238)"><path d="M0 -12 L3.5 -3.5 L12 -3.5 L5 2 L7.5 11 L0 5.5 L-7.5 11 L-5 2 L-12 -3.5 L-3.5 -3.5Z" class="lv-star"/></g>
+        <text x="470" y="272" text-anchor="middle" class="lv-t b">정답: 차고 뒤 골목</text><text x="470" y="288" text-anchor="middle" class="lv-t b sm">착지해야 보임</text>
+        <circle cx="110" cy="302" r="8" class="lv-wrong"/><text x="124" y="306" class="lv-t">오답 후보: 부두</text>
+        <text x="312" y="192" class="lv-t mute">걸어서 약 40초</text>
+      </svg>
+      <ul class="legend2">
+        <li><i class="z"></i>의심 구역 (정확한 위치는 숨김)</li>
+        <li><i class="s"></i>정답 지점</li>
+        <li><i class="w"></i>오답 후보</li>
+        <li><i class="f"></i>비행 경로</li>
+        <li><i class="k"></i>도보 동선</li>
+      </ul>
+    </div>
+    <h4 class="h4">배치 원칙</h4>
+    <ul class="check">
+      <li><b>구역 크기</b> 의심 구역 안을 걸어서 30~60초에 다 둘러볼 수 있는 크기</li>
+      <li><b>정답 지점</b> 골목, 실내, 지붕 밑처럼 착지해야 보이는 곳. 하늘에서는 구역 테두리만 보임</li>
+      <li><b>단계 사이 거리</b> 걸어서 1~2분. 먼 단계는 비행으로 이동해도 되지만, 단서는 반드시 내려서 찾음</li>
+      <li><b>기존 장치 재사용</b> 갈고리, 금고, 큐브 운반 퍼즐을 ‘단서에 닿는 수단’으로 씀. 같은 퍼즐이라도 이유가 생김</li>
+      <li><b>랜드마크</b> 특징이 가리키는 장소(간판, 시계탑, 강변)는 멀리서도 알아볼 수 있는 건물로 정함</li>
+    </ul>
   </div>
 
   <h3 class="h3">기존 ‘연쇄 범죄’와 무엇이 다른가</h3>
@@ -266,19 +422,17 @@
       <tr><th>추리하는 것</th><td>누가, 어떻게 했는가</td><td><b>어디로 가야 하는가</b></td></tr>
       <tr><th>시작</th><td>도시에서 사건 현장을 마주침</td><td>탐험 중 수상한 물건을 발견</td></tr>
       <tr><th>맵의 역할</th><td>사건이 일어나는 배경</td><td><b>맵 자체가 단서이자 정답</b> (간판, 건물, 지형)</td></tr>
-      <tr><th>다음 장소</th><td><span class="mark">플레이 확인 필요</span></td><td>유저가 직접 추리해 이동. 틀린 장소도 정보를 줌</td></tr>
-      <tr><th>탐험 장치</th><td><span class="mark">플레이 확인 필요</span></td><td>갈고리, 금고, 실내 조사를 써야 단서에 닿음</td></tr>
       <tr><th>해결 후</th><td>다음 사건의 단서로 이어짐</td><td>거리의 NPC와 풍경이 바뀜</td></tr>
     </tbody>
   </table>
   </div>
 </section>
 
-<!-- ───────── 6. 데모 ───────── -->
+<!-- ───────── 5-2. 데모 ───────── -->
 <section id="demo" class="sec dark">
-  <p class="num">06</p>
-  <h2>직접 해보기</h2>
-  <p class="sub">개선안의 핵심 흐름만 담은 웹 데모입니다. 장소와 사건은 데모용으로 지어낸 것이며, 실제 게임 내용과 관계없습니다.</p>
+  <p class="num">05 · 직접 해보기</p>
+  <h2>멈춘 회중시계</h2>
+  <p class="sub">위 사건 예시를 그대로 담은 웹 데모입니다. 장소와 사건은 데모용으로 지어낸 것이며, 실제 게임 내용과 관계없습니다.</p>
 
   <div class="demo" id="game">
     <div class="d-left">
@@ -315,13 +469,13 @@
   <p class="demo-note">데모에서 보여주는 것: 정확한 위치 대신 넓은 의심 구역 · 틀린 장소에서 얻는 정보 · 두 번 틀리면 열리는 힌트 · 단서 3개로 내리는 결론 · 해결 후 도시 변화</p>
 </section>
 
-<!-- ───────── 7. 검증 ───────── -->
+<!-- ───────── 6. 검증 ───────── -->
 <section id="verify" class="sec paper">
-  <p class="num">07</p>
+  <p class="num">06</p>
   <h2>부작용과 검증 계획</h2>
   <div class="two">
     <div>
-      <h3 class="h3">예상되는 반대와 대응</h3>
+      <h3 class="h3 first">예상되는 반대와 대응</h3>
       <table class="tbl">
         <tbody>
           <tr><th>“이미 찾기 어렵다”</th><td>정답 위치만 숨기고 의심 구역과 단계별 힌트를 제공. 개발사의 미니맵 개선과 같은 표시 방식을 씀</td></tr>
@@ -332,7 +486,7 @@
       </table>
     </div>
     <div>
-      <h3 class="h3">출시 후 확인할 지표</h3>
+      <h3 class="h3 first">출시 후 확인할 지표</h3>
       <ul class="check">
         <li><b>참여율</b> 수상한 물건을 발견한 유저 중 사건을 시작한 비율</li>
         <li><b>완료율과 이탈 지점</b> 어느 단계에서 그만두는지. 힌트 사용률과 함께 봄</li>
@@ -342,6 +496,26 @@
       </ul>
     </div>
   </div>
+
+  <details class="more">
+    <summary>조사 방법과 출처 보기</summary>
+    <table class="tbl">
+      <thead><tr><th>출처</th><th>의견</th><th>사람</th><th>성격</th></tr></thead>
+      <tbody>
+        <tr><td>루리웹</td><td>91</td><td>64</td><td>국내 게임 커뮤니티</td></tr>
+        <tr><td>레제테라</td><td>25</td><td>17</td><td>해외 게임 포럼(영어)</td></tr>
+        <tr><td>메타크리틱</td><td>12</td><td>7</td><td>해외 평점 사이트</td></tr>
+        <tr><td>TapTap</td><td>4</td><td>2</td><td>해외 모바일 스토어</td></tr>
+      </tbody>
+    </table>
+    <ul class="small">
+      <li>수집 기간: 2026-12-21~22 (출시 후 약 1주일). 출시 후 유저 90명의 추리·맵 의견 132개를 모아 분류했고, 같은 사람의 같은 의견은 하나로 셌습니다. 중립 의견 6개는 차트에서 뺐습니다.</li>
+      <li>공개 검색에 나온 글에서 추리·맵 의견만 골랐으므로 무작위 표본이 아닙니다. 숫자는 “전체 유저의 비율”이 아니라 “수집한 의견 중 몇 개”로 읽어 주세요.</li>
+      <li>리뷰 기사 9건(파이낸셜투데이, 게임인사이트, 게임메카 등)은 유저 집계와 따로 셌습니다.</li>
+      <li>디시인사이드, 아카라이브, 에펨코리아, 레딧 등은 자동 수집을 막고 있어 포함하지 못했습니다. 서브컬처 전문 커뮤니티의 반응이 빠진 것이 이 조사의 한계입니다.</li>
+      <li>모든 인용은 원문 확인 후 요약했고, 작성자 닉네임은 기록하지 않았습니다. 게임 화면은 직접 플레이한 녹화에서 가져왔습니다.</li>
+    </ul>
+  </details>
 </section>
 
 <section class="sec end">
