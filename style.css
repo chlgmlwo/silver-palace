@@ -2,11 +2,9 @@
    보드(짙은 회색) 위에 메모(회보라 종이)와 문서(밝은 종이)를 꽂는 구성 */
 :root{
   --bg:#0a0b0f; --board:#141318; --rule:#3d3d47; --text:#d9d8e0; --mute:#a9a8b4;
-  --memo:#c7c6cf; --doc:#e7e6eb; --ink:#23212a; --ink2:#4a4855; --docline:#bdbcc7;
+  --memo:#e7e6eb; --doc:#e7e6eb; --ink:#23212a; --ink2:#4a4855; --docline:#bdbcc7;
   --khaki:#d9d5b3; --gold:#c8b07a; --lav:#9a8fe0; --wine:#8e2f3a; --blue:#46557d;
   --serif:"Noto Serif KR",serif; --sans:"Noto Sans KR",system-ui,sans-serif;
-  --grain:url(img/tex/grain.png);
-  --pin:polygon(50% 0%,58% 31%,85% 15%,69% 42%,100% 50%,69% 58%,85% 85%,58% 69%,50% 100%,42% 69%,15% 85%,31% 58%,0% 50%,31% 42%,15% 15%,42% 31%);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
@@ -26,10 +24,7 @@ img{max-width:100%}
 .top nav a:hover,.top nav a:focus-visible{border-color:var(--gold);color:#fff}
 
 /* ── 보드 ── */
-main{position:relative;margin:18px 18px 0;background:url(img/tex/dust2.png),var(--board);overflow:hidden;overflow:clip}
-main::before,main::after{content:"";position:absolute;left:0;right:0;height:30px;z-index:2;pointer-events:none}
-main::before{top:0;background:url(img/tex/edge_top.png) repeat-x}
-main::after{bottom:0;background:url(img/tex/edge_bot.png) repeat-x}
+main{position:relative;margin:18px 18px 0;background:var(--board);overflow:hidden;overflow:clip}
 main>section{position:relative;z-index:1}
 /* ── 섹션 공통 ── */
 .sec{max-width:1120px;margin:0 auto;padding:72px 40px;border-top:1px dashed var(--rule)}
@@ -48,17 +43,13 @@ main>section{position:relative;z-index:1}
 
 /* ── 메모 카드 (회보라 종이) ── */
 .card,.play,.side,.chart,.rules article,.fnode,.loop li,.summary li,.check li,blockquote,.axis,details.more,.d-case,.d-board,.memo{
-  position:relative;background:var(--grain),var(--memo);color:var(--ink);
+  position:relative;background:var(--memo);color:var(--ink);
   outline:1px solid rgba(50,48,62,.2);outline-offset:-7px;
   box-shadow:6px 6px 0 -1px #8d8a9d,7px 7px 0 -1px #5f5c6e,0 14px 26px rgba(0,0,0,.5)}
-/* 별 핀: 핵심 카드에만 */
-.card.gold::after,.play.hot::after,.side.hot::after,.fnode.end::after,.summary li:last-child::after,.memo.pin::after,.loop li:nth-child(3)::after{
-  content:"";position:absolute;top:-14px;right:-14px;width:34px;height:34px;z-index:3;clip-path:var(--pin);
-  background:radial-gradient(circle,#fff 0 2.5px,#5d4fb0 3px 5px,#8d80d6 5.5px 13px,#efedf9 13.5px)}
 .card p,.play p,.side p,.chart p,.rules p{color:var(--ink)}
 
 /* ── 문서 (밝은 종이, 표·도면용) ── */
-.layer,.tbl-wrap,.doc{position:relative;background:var(--grain),var(--doc);color:var(--ink);padding:36px 36px 30px;box-shadow:0 20px 40px rgba(0,0,0,.6);outline:1px solid rgba(50,48,62,.18);outline-offset:-10px}
+.layer,.tbl-wrap,.doc{position:relative;background:var(--doc);color:var(--ink);padding:36px 36px 30px;box-shadow:0 20px 40px rgba(0,0,0,.6);outline:1px solid rgba(50,48,62,.18);outline-offset:-10px}
 .layer .h3,.layer .sub,.doc .h3{color:var(--ink)}
 .layer .sub{color:var(--ink2)}
 .tbl-wrap{overflow-x:auto;margin:14px 0;padding:22px}
@@ -66,7 +57,7 @@ main>section{position:relative;z-index:1}
 .layer{margin-top:64px;padding:40px 40px 34px}
 .layer-tag{display:flex;align-items:center;gap:12px;margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid var(--docline);font-family:var(--sans);font-weight:700;color:var(--ink2);font-size:14px}
 .layer-tag span{display:grid;place-items:center;width:34px;height:34px;background:#2a2a31;color:#e7e6eb;border:1px solid #8a8a95;outline:1px solid #45454e;outline-offset:-5px;font-family:var(--serif);font-size:15px}
-.layer .fnode,.layer .check li{background:var(--grain),#d8d7de;box-shadow:4px 4px 0 -1px #a5a3b3,0 6px 14px rgba(0,0,0,.18)}
+.layer .fnode,.layer .check li{background:#d8d7de;box-shadow:4px 4px 0 -1px #a5a3b3,0 6px 14px rgba(0,0,0,.18)}
 
 /* 표 */
 .tbl{width:100%;border-collapse:collapse;margin:14px 0;font-family:var(--sans);font-size:14.5px;color:var(--ink);background:rgba(255,255,255,.35)}
@@ -74,7 +65,7 @@ main>section{position:relative;z-index:1}
 .tbl thead th{background:#2a2a31;color:#eeedf3;font-weight:500;border-color:#2a2a31}
 .tbl tbody th{background:rgba(42,42,49,.07);width:28%;font-weight:700}
 .tbl-wrap .tbl,.layer .tbl{margin:0}
-.two .tbl{background:var(--grain),var(--doc)}
+.two .tbl{background:var(--doc)}
 .compare td:last-child{background:rgba(217,213,179,.35)}
 .matrix th,.matrix td{text-align:center;vertical-align:middle}
 .matrix tbody th{text-align:left;width:22%}
@@ -97,18 +88,16 @@ main>section{position:relative;z-index:1}
 .hero h1{font-weight:700;font-size:clamp(28px,2.7vw,40px);line-height:1.28;color:#fff;margin:0}
 .lead{font-size:16px;color:#d6d5de;margin:22px 0 0;padding-top:18px;border-top:1px solid #4d4d57}
 .lead b{color:#fff}
-.hero-photo{position:relative;padding-bottom:92px}
-.frame{position:relative;margin:0;background:var(--grain),#cbcad1;padding:14px 14px 34px;box-shadow:0 18px 36px rgba(0,0,0,.6);transform:rotate(1deg)}
-.frame img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:5px solid #8b8a96}
-.frame::before{content:"";position:absolute;top:-10px;left:50%;width:120px;height:22px;margin-left:-60px;background:rgba(140,137,162,.85)}
-.frame::after{content:"";position:absolute;left:28%;right:28%;bottom:15px;border-top:1px solid #7f7e8b}
+.hero-photo{position:relative;padding-bottom:114px}
+.frame{position:relative;margin:0;background:var(--print);padding:10px;box-shadow:0 18px 36px rgba(0,0,0,.6);transform:rotate(1deg)}
+.frame img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 .tag{position:absolute;display:inline-flex;align-items:center;gap:9px;background:var(--khaki);color:#24221a;font-family:var(--sans);font-weight:700;font-size:14px;padding:5px 13px 5px 9px;outline:1px solid rgba(36,34,26,.35);outline-offset:-4px}
 .tag::before{content:"";width:8px;height:8px;border:1.5px solid #24221a;transform:rotate(45deg)}
 .frame .tag{top:-15px;right:22px}
-.strip{position:absolute;background:var(--grain),#e7e6ea;color:#1f1d24;font-weight:700;font-size:14px;padding:6px 16px;box-shadow:0 8px 16px rgba(0,0,0,.5);border-left:4px solid #6f6c80}
-.hero-photo .strip{right:-10px;bottom:62px}
+.strip{position:absolute;background:#e7e6ea;color:#1f1d24;font-weight:700;font-size:14px;padding:6px 16px;box-shadow:0 8px 16px rgba(0,0,0,.5);border-left:4px solid #6f6c80}
+.hero-photo .strip{right:-10px;bottom:84px}
 .memo{padding:18px 20px 14px}
-.memo.idx{position:absolute;left:-20px;bottom:0;width:276px;transform:rotate(-2deg);font-family:var(--sans);font-size:12.5px;line-height:1.6;padding:13px 16px 10px}
+.memo.idx{position:absolute;left:-20px;bottom:0;width:276px;font-family:var(--sans);font-size:12.5px;line-height:1.6;padding:13px 16px 10px}
 .memo.idx b{display:block;font-family:var(--serif);font-size:15px;margin-bottom:2px}
 .memo.idx p{margin:0}
 .summary{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px}
@@ -122,13 +111,12 @@ main>section{position:relative;z-index:1}
 /* ── 강점 카드 ── */
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
 .card{padding:26px 24px 18px}
-.card:nth-child(1){transform:rotate(-.8deg)}.card:nth-child(2){transform:rotate(.6deg)}
 .card h3{margin:0 0 6px;font-size:19px}
 .card p{margin:0 0 12px;font-size:14.5px}
 .card .tag{position:static;font-size:12.5px;margin:0;padding:3px 10px 3px 8px}
 .card:not(.gold) .tag{background:rgba(42,42,49,.12);outline:0}
 .card:not(.gold) .tag::before{border-color:var(--ink2)}
-.card.gold{background:var(--grain),var(--khaki)}
+.card.gold{background:var(--khaki)}
 
 /* ── 흐름도 (점선으로 잇는 메모) ── */
 .flow{display:flex;flex-wrap:nowrap;gap:28px;align-items:center;margin:0 0 40px}
@@ -137,7 +125,7 @@ main>section{position:relative;z-index:1}
 .fnode span{font-family:var(--sans);font-size:12.5px;color:var(--ink2);line-height:1.5;display:block}
 .fnode:not(:last-child)::before{content:"";position:absolute;right:-29px;top:50%;width:28px;border-top:2px dashed #9d9cab}
 .layer .fnode:not(:last-child)::before{border-color:#6f6e7c}
-.fnode.end{flex:2.3 1 0;background:var(--grain),var(--khaki)}
+.fnode.end{flex:2.3 1 0;background:var(--khaki)}
 .branch i{display:block;font-style:normal;font-size:12.5px;padding:4px 8px;margin-top:5px}
 .branch i.a{background:rgba(42,42,49,.1);color:var(--ink)}
 .branch i.b{background:#2a2a31;color:#eeedf3;font-weight:500}
@@ -148,9 +136,7 @@ main>section{position:relative;z-index:1}
 .shot img{width:100%;height:100%;object-fit:cover;display:block}
 .sysimg,.evidence{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-bottom:8px}
 .evidence{grid-template-columns:1fr 1fr;margin-top:40px}
-.sysimg figure,.evidence figure{position:relative;margin:0;background:var(--grain),#cbcad1;padding:12px 12px 14px;box-shadow:0 16px 30px rgba(0,0,0,.55)}
-.sysimg figure:nth-child(odd),.evidence figure:first-child{transform:rotate(-.7deg)}
-.sysimg figure:nth-child(even),.evidence figure:last-child{transform:rotate(.6deg)}
+.sysimg figure,.evidence figure{position:relative;margin:0;background:var(--print);padding:12px 12px 14px;box-shadow:0 16px 30px rgba(0,0,0,.55)}
 .sysimg figcaption,.evidence figcaption{font-family:var(--sans);font-size:13.5px;color:var(--ink);margin-top:10px;line-height:1.6}
 .evidence figcaption b{margin-right:6px}
 
@@ -166,11 +152,10 @@ main>section{position:relative;z-index:1}
 /* ── 플레이 카드 ── */
 .plays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px}
 .play{padding:14px 14px 18px}
-.play:nth-child(3n+1){transform:rotate(-.6deg)}.play:nth-child(3n){transform:rotate(.5deg)}
 .play h3{font-size:17.5px;margin:14px 4px 6px}
 .play .what{font-family:var(--sans);font-size:14px;margin:0 4px 10px;line-height:1.7}
 .play .eval{font-family:var(--sans);font-size:13.5px;color:var(--ink);margin:0 4px;border-top:1px solid rgba(35,33,42,.2);padding-top:10px;line-height:1.7}
-.play.hot{background:var(--grain),var(--khaki)}
+.play.hot{background:var(--khaki)}
 .shot.diagram{display:grid;place-items:center;background:#1b1b21;color:#e9e8ee;border-color:#8b8a96}
 .dg{display:grid;gap:8px;font-family:var(--sans);font-size:13px;text-align:center}
 .dg .q{font-family:var(--serif);font-size:15px;color:var(--khaki);margin-bottom:4px}
@@ -204,7 +189,7 @@ i.pos{background:var(--blue)} i.neg{background:var(--wine)}
 /* ── 인용 ── */
 .quotes{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:28px 0}
 .quotes.one{grid-template-columns:1fr;margin:0;align-content:start}
-blockquote{margin:0;background:var(--grain),#e7e6ea;padding:18px 22px 14px;border-left:4px solid #6f6c80;box-shadow:0 10px 20px rgba(0,0,0,.45);outline:0}
+blockquote{margin:0;background:#e7e6ea;padding:18px 22px 14px;border-left:4px solid #6f6c80;box-shadow:0 10px 20px rgba(0,0,0,.45);outline:0}
 blockquote p{margin:0 0 6px;font-size:15px;color:var(--ink);font-weight:600}
 cite{font-style:normal;font-family:var(--sans);font-size:12.5px;color:var(--ink2)}
 blockquote.wide{margin:40px 0 0;max-width:760px}
@@ -214,22 +199,20 @@ blockquote.wide{margin:40px 0 0;max-width:760px}
 .side{padding:26px 24px 20px}
 .side h3{font-size:19px;margin:0 0 16px}
 .side h3 small{display:block;font-family:var(--sans);font-size:12.5px;color:var(--ink2);font-weight:400}
-.side.muted{background:var(--grain),#a9a8b4;filter:saturate(.7)}
-.side.hot{background:var(--grain),var(--memo)}
+.side.muted{background:#a9a8b4;filter:saturate(.7)}
+.side.hot{background:var(--memo)}
 .side .small{color:var(--ink2)}
 .big{font-size:clamp(21px,2.6vw,27px);line-height:1.5;margin:0 0 10px}
 
 /* ── 개선안 ── */
 .loop{list-style:none;padding:0;margin:0 0 12px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px;counter-reset:s}
 .loop li{padding:18px 14px 14px;counter-increment:s}
-.loop li:nth-child(odd){transform:rotate(-.7deg)}.loop li:nth-child(even){transform:rotate(.6deg)}
-.loop li::before{content:"No. " counter(s);display:block;font-family:"Nanum Pen Script",cursive;font-size:19px;color:#5d5b6b;margin-bottom:2px}
+.loop li::before{content:"No. " counter(s);display:block;font-family:var(--sans);font-size:12.5px;color:#5d5b6b;margin-bottom:2px}
 .loop li:not(:last-child) span::after{content:"";position:absolute;right:-30px;top:50%;width:30px;border-top:2px dashed #9d9cab}
 .loop b{display:block;font-size:17px}
 .loop span{font-family:var(--sans);font-size:13px;color:var(--ink2);line-height:1.55;display:block}
 .rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 32px}
 .rules article{padding:22px 20px 16px}
-.rules article:nth-child(odd){transform:rotate(-.5deg)}
 .rules h4{font-size:16.5px;margin:0 0 8px;line-height:1.5}
 .rules p{font-family:var(--sans);font-size:14px;margin:0 0 10px;line-height:1.7}
 .rules .why{font-size:12.5px;color:#5d4fb0;margin:0;font-weight:700;border-top:1px solid rgba(35,33,42,.2);padding-top:8px}
@@ -320,9 +303,7 @@ details.more .small{color:var(--ink2)}
 .proof.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
 .proof.rev .media{order:2}
 .proof .media{display:grid;gap:22px}
-.proof figure{position:relative;margin:0;background:var(--grain),#cbcad1;padding:12px 12px 14px;box-shadow:0 16px 30px rgba(0,0,0,.55)}
-.proof figure:nth-child(odd){transform:rotate(-.5deg)}
-.proof figure:nth-child(even){transform:rotate(.4deg)}
+.proof figure{position:relative;margin:0;background:var(--print);padding:12px 12px 14px;box-shadow:0 16px 30px rgba(0,0,0,.55)}
 .proof figcaption{font-family:var(--sans);font-size:13.5px;color:var(--ink);margin-top:10px;line-height:1.6}
 .proof figcaption .t{display:inline-block;margin-right:6px;padding:0 6px;background:#2a2a31;color:#e9e8ee;font-size:12px}
 .proof .txt .step{font-family:var(--sans);font-size:13px;color:var(--mute);margin:0 0 6px}
@@ -333,10 +314,10 @@ details.more .small{color:var(--ink2)}
 .verified{margin-top:76px}
 .verified>.sub{max-width:760px}
 
-/* ══ 종이 종류: 사진 · 쪽지 · 신문 · 보고서 · 모눈종이 · 노란 결론 메모 ══ */
-:root{--red:#b23a48;--print:#eceaf0;--hand:"Nanum Pen Script",cursive}
+/* ══ 종이는 두 가지: 밝은 종이(자료) · 노란 메모(결론) ══ */
+:root{--red:#b23a48;--print:#e7e6eb;--hand:"Nanum Pen Script",cursive}
 /* 사진: 흰 테두리 인화지 */
-.sysimg figure,.evidence figure,.proof figure,.clips figure,.wide-fig,.zoom{background:var(--print);padding:10px 10px 12px;box-shadow:0 2px 0 #b9b7c4,0 18px 34px rgba(0,0,0,.55)}
+.sysimg figure,.evidence figure,.proof figure,.clips figure,.wide-fig,.zoom{background:var(--print);padding:10px 10px 12px;box-shadow:0 14px 28px rgba(0,0,0,.55)}
 .sysimg figure .shot,.evidence figure .shot,.proof figure .shot,.clips .shot{border:0}
 .sysimg.boards{grid-template-columns:1fr 1fr}
 .ph{position:relative;line-height:0;overflow:hidden}
@@ -353,12 +334,11 @@ details.more .small{color:var(--ink2)}
 .mark .go{stroke-dasharray:3 8}
 .mark .dot{fill:var(--red);stroke:#fff;stroke-width:4}
 .hand{font-family:var(--hand);font-size:25px;line-height:1.15;color:#8f2835;margin:0}
-.hand.on{position:absolute;background:var(--print);padding:5px 14px 4px;transform:rotate(-2deg);box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.hand.on{position:absolute;background:var(--print);padding:5px 14px 4px;box-shadow:0 4px 10px rgba(0,0,0,.4)}
 @media (min-width:861px){.proof .txt{position:sticky;top:100px}}
 /* 확대 사진 */
 .zooms{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:-46px 18px 6px;position:relative;z-index:2;align-items:start}
 .zoom{padding:8px 8px 10px}
-.zoom:first-child{transform:rotate(-1.6deg)}.zoom:last-child{transform:rotate(1.3deg);margin-top:16px}
 .zoom img{display:block;width:100%;aspect-ratio:7/5;object-fit:cover}
 .zoom.crop img{object-position:0 20%}
 .zoom .hand{padding:9px 4px 0;text-align:center}
@@ -367,35 +347,31 @@ details.more .small{color:var(--ink2)}
 .clips.one{grid-template-columns:1fr;margin-top:26px}
 .clips figure{margin:0}
 .clips figcaption,.proof figcaption{font-family:var(--sans);font-size:13.5px;line-height:1.6;color:var(--ink);margin-top:10px}
-/* 쪽지: 줄 쳐진 메모지 / 기사: 찢은 신문 */
-blockquote{background:repeating-linear-gradient(transparent 0 27px,rgba(70,85,125,.2) 27px 28px),#e9e8ee;border-left:0;padding:20px 24px 14px;line-height:28px}
-blockquote p{line-height:28px;margin:0 0 4px}
-blockquote cite{line-height:28px}
-blockquote.press{background:none;box-shadow:none;filter:drop-shadow(0 10px 12px rgba(0,0,0,.5));isolation:isolate;padding:26px 30px 22px}
-blockquote.press::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--grain),#d3d0c6;clip-path:polygon(0 3%,7% 0,18% 4%,31% 1%,46% 4%,60% 0,74% 4%,88% 1%,100% 4%,99% 31%,100% 58%,98.6% 82%,100% 97%,87% 100%,71% 96%,55% 100%,40% 97%,24% 100%,10% 96%,0 99%,1.2% 71%,0 44%,1% 20%)}
-blockquote.press p{font-size:17.5px;font-weight:900;line-height:1.45}
-/* 보고서: 철한 구멍 + 타자기 표 */
-.tbl-wrap,.layer{padding-left:62px;background:radial-gradient(circle at 26px 50%,#17161b 0 7px,rgba(0,0,0,.18) 7.5px 8.5px,transparent 9px) 0 26px/52px 132px repeat-y,var(--grain),var(--doc);outline:0}
+/* 인용 */
+blockquote{background:var(--print);border-left:3px solid #8b8a96;padding:16px 22px 12px}
+blockquote p{margin:0 0 4px}
+blockquote.press p{font-weight:700}
+/* 표 */
+.tbl-wrap,.layer{background:var(--doc);outline:0}
 .layer .tbl-wrap{padding:0;background:none}
 .tbl{background:none}
 .tbl th,.tbl td{border-width:0 0 1px}
-.tbl thead th{background:none;color:var(--ink);font-weight:700;border-bottom:3px double #55535f;border-top:2px solid #55535f}
+.tbl thead th{background:none;color:var(--ink);font-weight:700;border-bottom:2px solid #55535f}
 .tbl tbody th{background:none}
 .two .tbl{border:1px solid var(--docline)}
-/* 차트: 모눈종이 */
-.chart{background:linear-gradient(rgba(93,79,176,.1) 1px,transparent 1px) 0 0/18px 18px,linear-gradient(90deg,rgba(93,79,176,.1) 1px,transparent 1px) 0 0/18px 18px,#e6e5ec;outline:0;box-shadow:0 14px 26px rgba(0,0,0,.5)}
+/* 차트 */
+.chart{background:var(--doc);outline:0;box-shadow:0 14px 26px rgba(0,0,0,.5)}
 /* 색인 카드 */
-.rules article{background:var(--print);outline:0;box-shadow:0 12px 22px rgba(0,0,0,.45);transform:none!important}
+.rules article{background:var(--print);outline:0;box-shadow:0 12px 22px rgba(0,0,0,.45)}
 .rules h4{border-bottom:2px solid var(--red);padding-bottom:9px}
 .card,.play,.side,.fnode,.loop li,.summary li,.axis,details.more,.d-case,.d-board,.memo{box-shadow:0 12px 24px rgba(0,0,0,.5);outline:0}
-.play,.card{transform:none!important}
 .play .shot{border:0}
 .check li{background:none;box-shadow:none;outline:0;color:inherit;padding:11px 0;margin:0;border-bottom:1px solid rgba(140,138,155,.4)}
 .layer .check li{background:none;box-shadow:none}
 .sec>.two .check b,.sec .two>div>.check b{color:var(--khaki)}
 .layer .two>div>.check b,.layer .check b{color:#5d4fb0}
 /* 결론: 노란 메모 */
-.insight,.verdict-note{position:relative;background:var(--grain),var(--khaki);color:#24221a;box-shadow:0 16px 30px rgba(0,0,0,.55)}
+.insight,.verdict-note{position:relative;background:var(--khaki);color:#24221a;box-shadow:0 16px 30px rgba(0,0,0,.55)}
 .insight{margin:64px 0 0 auto;max-width:780px;padding:20px 28px 20px}
 .sec.paper>.insight{margin-left:auto;margin-right:auto}
 .insight .ik,.verdict-note .ik{color:#6b6338}
@@ -428,14 +404,13 @@ blockquote.press p{font-size:17.5px;font-weight:900;line-height:1.45}
 
 /* ══ 단서 선 ══ */
 .converge{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:84px 40px;margin-top:110px}
-.kn{position:relative;background:var(--grain),var(--memo);color:var(--ink);padding:26px 22px 18px;box-shadow:0 12px 24px rgba(0,0,0,.5)}
-.kn:nth-child(1){transform:rotate(-1.2deg)}.kn:nth-child(3){transform:rotate(1deg)}
+.kn{position:relative;background:var(--memo);color:var(--ink);padding:26px 22px 18px;box-shadow:0 12px 24px rgba(0,0,0,.5)}
 .kn h4{font-size:17.5px;line-height:1.4;margin:0 0 6px}
 .kn p{font-family:var(--sans);font-size:14px;line-height:1.65;margin:0}
 .converge .verdict-note{grid-column:1/-1;max-width:760px;justify-self:center;padding:34px 38px 34px}
 .zoom .ph .mark path{stroke-width:3px}
-[data-knot]::after,.converge .verdict-note::before{content:"";position:absolute;left:50%;top:9px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ef9aa4 0 2px,var(--red) 4px);box-shadow:0 3px 4px rgba(0,0,0,.45);z-index:2}
-[data-knot].kn::after,.converge .verdict-note::before{top:auto;bottom:2px}
+[data-knot]::after{content:"";position:absolute;left:50%;top:9px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ef9aa4 0 2px,var(--red) 4px);box-shadow:0 3px 4px rgba(0,0,0,.45);z-index:2}
+[data-knot].kn::after{top:auto;bottom:2px}
 .kn{padding-bottom:26px}
 #strings{position:absolute;left:0;top:0;z-index:3;pointer-events:none;overflow:visible}
 #strings path{fill:none;stroke:var(--red);stroke-width:2.6;stroke-linecap:round;transition:stroke-dashoffset 1.1s ease-in-out}
@@ -471,7 +446,6 @@ blockquote.press p{font-size:17.5px;font-weight:900;line-height:1.45}
   .converge{grid-template-columns:1fr;gap:34px}.converge .verdict-note{grid-column:auto;margin-top:10px}
   .map-fig .verdict-note{position:relative;right:auto;top:auto;width:auto;margin:-34px 16px 0}
   .map-fig .ph{overflow:visible}
-  .converge .verdict-note::before,.map-fig .verdict-note::after{display:none}
   .mark text{font-size:58px}
 }
 @media (max-width:560px){
@@ -481,7 +455,6 @@ blockquote.press p{font-size:17.5px;font-weight:900;line-height:1.45}
   .axis-items span::before{display:none}.axis{padding-bottom:0}
   .opener{min-height:440px}.opener .over{padding:120px 20px 28px}
   .clips{grid-template-columns:1fr}
-  .tbl-wrap,.layer{padding-left:14px;background:var(--grain),var(--doc)}
   .hand{font-size:21px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}

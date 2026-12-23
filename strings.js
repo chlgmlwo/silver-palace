@@ -1,10 +1,10 @@
-/* 검증 1·2·3 → 문제 정의 → 제안을 잇는 단서 선 */
+/* 검증 1·2·3 → 문제 정의로 모이는 단서 선 */
 (function(){
   var main=document.getElementById('top'); if(!main)return;
   var NS='http://www.w3.org/2000/svg', svg=document.createElementNS(NS,'svg');
   svg.id='strings'; svg.setAttribute('aria-hidden','true'); main.appendChild(svg);
   var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var wide=[['p1','problem'],['p2','problem'],['p3','problem'],['problem','idea']];
+  var wide=[['p1','problem'],['p2','problem'],['p3','problem']];
   var narrow=[['p1','p2'],['p2','p3'],['p3','problem']];
   var seen={}, lines=[];
   function el(k){return document.querySelector('[data-knot="'+k+'"]');}
@@ -12,7 +12,7 @@
   function pin(k,out){var m=main.getBoundingClientRect(),n=el(k),r=n.getBoundingClientRect(),y=out?r.bottom-9:r.top+(n.classList.contains('kn')?0:16);return [r.left-m.left+r.width/2,y-m.top];}
   function draw(){
     // 페이지 전체가 아니라 선이 지나는 구간만 그린다
-    var top=pin('p1')[1]-40,h=pin('idea')[1]-top+40;
+    var top=pin('p1')[1]-40,h=pin('problem')[1]-top+40;
     svg.setAttribute('width',main.clientWidth); svg.setAttribute('height',h); svg.style.top=top+'px';
     svg.textContent=''; lines=[];
     (innerWidth>860?wide:narrow).forEach(function(p){
