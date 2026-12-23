@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Sans+KR:wght@400;500;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=22">
+<link rel="stylesheet" href="style.css?v=23">
 </head>
 <body>
 
@@ -33,7 +33,7 @@
 <section class="hero board" data-lines="s1>s2 s2>s3">
   <div class="hero-in">
     <div>
-      <p class="kicker">실버 팰리스 역기획 · 추리 시스템 분석과 탐험 콘텐츠 제안</p>
+      <p class="kicker">실버 팰리스 추리 시스템 역기획과 탐험 콘텐츠 개선 제안</p>
       <div class="case-head">
         <span class="case-icon" aria-hidden="true"></span>
         <h1>추리는 사건 안에서만<br>작동한다</h1>
@@ -137,7 +137,8 @@
   <h2>추리 시스템 역기획</h2>
   </header>
   <div class="sec-b">
-  <p class="sub">추리 콘텐츠는 모두 같은 부품을 조합해 만들어집니다. 플레이와 녹화, 개발사 소개를 바탕으로 부품과 흐름을 정리했습니다. 내부 수치는 알 수 없어 구조만 다룹니다.</p>
+  <p class="sub">추리 콘텐츠는 모두 같은 부품을 조합해 만들어집니다. 먼저 부품을 정리하고, 사건 하나를 처음부터 끝까지 따라가며 규칙을 뽑았습니다.</p>
+  <p class="evkey"><span><b class="ev ok">확인</b> 플레이와 녹화에서 직접 본 것</span><span><b class="ev web">공개 자료</b> 기사와 공략에서 가져온 것</span><span><b class="ev guess">추정</b> 화면을 보고 짐작한 것</span></p>
 
   <figure class="wide-fig">
     <div class="ph"><img src="img/board_wide.jpg" alt="기이 사건 ‘되살아난 시체의 수수께끼’ 단서판 전체 화면">
@@ -166,6 +167,105 @@
     <figure><a class="shot" href="img/sys_observe.jpg" target="_blank"><img src="img/sys_observe.jpg" alt="사건 현장 조사 중 관찰 화면" loading="lazy"></a><figcaption>관찰 · 사건 현장 조사 (0/3)</figcaption></figure>
     <figure><a class="shot" href="img/sys_insight.jpg" target="_blank"><img src="img/sys_insight.jpg" alt="통찰로 목격자 정보를 읽는 장면" loading="lazy"></a><figcaption>통찰 · 목격자의 기억을 읽음</figcaption></figure>
     <figure><a class="shot" href="img/sys_board.jpg" target="_blank"><img src="img/sys_board.jpg" alt="단서판에서 단서를 연결하는 화면" loading="lazy"></a><figcaption>단서판 · 단서를 이어 가설을 만듦</figcaption></figure>
+  </div>
+
+  <h3 class="h3">사건 하나 따라가기: 메인 스토리 ‘기자의 죽음 사건’</h3>
+  <p class="sub">기자 ‘그림’이 골목에서 불에 탄 채 발견됩니다. 사건 발생부터 사고 공간을 나올 때까지 녹화로 약 52분(이동과 전투 포함)이고, 그중 단서판을 만진 시간은 약 1분 20초입니다. 단계마다 플레이어가 무엇을 판단하는지 함께 적었습니다. <span class="spoil">사건의 결말이 나옵니다.</span></p>
+  <ol class="trace">
+    <li><a class="shot" href="img/rc_scene.jpg" target="_blank"><img src="img/rc_scene.jpg" alt="시신 조사 화면, 단서 수집 5/5" loading="lazy"></a><div><h4>현장 조사</h4><p>시신 주변의 다섯 곳을 살피면 ‘소사체 한 구’, ‘그림의 모자와 카메라’ 두 장의 단서로 묶여 보관함에 들어갑니다. 남은 개수가 화면에 나옵니다.</p></div><p class="judge"><b>플레이어의 판단</b>없음. 표시된 곳을 모두 보면 됩니다.</p></li>
+    <li><a class="shot" href="img/rc_talk.jpg" target="_blank"><img src="img/rc_talk.jpg" alt="건달을 붙잡고 심문하는 장면" loading="lazy"></a><div><h4>추격과 심문</h4><p>수상한 청년을 쫓아 전투를 치르고 심문하면 ‘건달의 증언’을 얻습니다.</p></div><p class="judge"><b>플레이어의 판단</b>없음. 전투와 대화로 진행됩니다.</p></li>
+    <li><a class="shot" href="img/rc_object.jpg" target="_blank"><img src="img/rc_object.jpg" alt="하이힐을 돌려 보며 단서를 찾는 화면, 2/3" loading="lazy"></a><div><h4>물건 돌려 보기</h4><p>떨어진 하이힐을 직접 돌려 세 군데를 찾습니다. 시신에 있던 물질이 여기에도 묻어 있습니다.</p></div><p class="judge on"><b>플레이어의 판단</b>어디를 볼지 직접 찾습니다.</p></li>
+    <li><div class="shot"><video class="rec" src="img/v/board_fill.mp4" poster="img/v/board_fill.jpg" muted loop playsinline preload="none" aria-label="단서 다섯 장을 단서판에 넣는 녹화"></video></div><div><h4>단서판 채우기</h4><p>빈칸 5개에 보관함의 단서 5장을 넣으면 가설 쪽지가 생기고 다음 칸이 열립니다. 다섯 장을 넣는 데 약 8초가 걸렸습니다. (1.5배속)</p></div><p class="judge"><b>플레이어의 판단</b>없음. 칸과 단서의 수가 같아 전부 넣으면 됩니다.</p></li>
+    <li><a class="shot" href="img/rc_hypo.jpg" target="_blank"><img src="img/rc_hypo.jpg" alt="핵심 추론 완료 표시와 다음 빈칸 세 개" loading="lazy"></a><div><h4>다음 조사로 이어짐</h4><p>‘핵심 추론 완료’와 함께 다음 빈칸 3개가 미리 보입니다. 부검과 실험으로 세 장을 채우면 “시신은 그림이 아니다”라는 가설로 뒤집힙니다.</p></div><p class="judge"><b>플레이어의 판단</b>없음. 남은 칸은 다음 목표를 알려 주는 역할입니다.</p></li>
+    <li><a class="shot" href="img/rc_mind.jpg" target="_blank"><img src="img/rc_mind.jpg" alt="사고 공간의 선택지 세 개, 이미 고른 오답은 회색" loading="lazy"></a><div><h4>사고 공간에서 재현</h4><p>골목을 다시 만들어 사건 순서를 되짚습니다. 틀린 답을 고르면 탐정이 안 되는 이유를 말하고, 그 선택지만 회색이 된 채 다시 묻습니다.</p></div><p class="judge on"><b>플레이어의 판단</b>세 답 중 하나를 고릅니다. 틀려도 잃는 것은 없습니다.</p></li>
+  </ol>
+
+  <h3 class="h3">단서와 가설의 관계</h3>
+  <p class="sub">단서판에 넣은 순간의 빈칸 수와 보관함의 단서 수를 녹화에서 셌습니다. <b class="ev ok">확인</b></p>
+  <div class="tbl-wrap">
+  <table class="tbl data">
+    <thead><tr><th>사건</th><th>넣은 단서</th><th>칸</th><th>단서</th><th>남는 단서</th><th>나온 가설</th></tr></thead>
+    <tbody>
+      <tr><th rowspan="4">기자의 죽음</th><td>목격자의 증언</td><td>1</td><td>1</td><td>0</td><td>목격자는 불타는 그림을 봤다고 한다</td></tr>
+      <tr><td>소사체, 모자와 카메라, 리액터의 흔적, 건달의 증언, 하이힐</td><td>5</td><td>5</td><td>0</td><td>한 여성이 리액터로 그림을 불태워 죽였다</td></tr>
+      <tr><td>특수 물질</td><td>1</td><td>1</td><td>0</td><td>이 물질이 무엇인지 더 조사해야 한다</td></tr>
+      <tr><td>부검: 사인, 부검: 성별과 나이, 실험: 난연제</td><td>3</td><td>3</td><td>0</td><td>시신은 그림이 아니며, 누군가 죽음을 꾸몄다</td></tr>
+      <tr><th>은화 도난</th><td>부자 / 열쇠 / 은화</td><td>1+1+1</td><td>3</td><td>0</td><td>질문마다 하나씩. 첫 칸은 화살표로 정답을 알려 줌</td></tr>
+      <tr><th>왕립 은행 도난</th><td>철도 회사 투서, 무장 메이드, 인원 대피 / 괴도 사건 파일, 괴도 예고장</td><td>3+2</td><td>5</td><td>0</td><td>투자자의 수상한 점 / 괴도의 짓이 아닌 이유</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="insight">
+    <p class="ik">표에서 보이는 것</p>
+    <p>확인한 메인 사건 3개에서 <b>남는 단서는 한 장도 없었습니다.</b> 묶음이 하나면 틀리기 어렵고, 질문이 둘 이상으로 나뉠 때만 ‘어느 쪽 단서인가’를 판단합니다. 메인의 단서판은 답을 찾는 곳보다 <b>이야기를 정리하는 곳</b>에 가깝습니다.</p>
+  </div>
+
+  <h3 class="h3">단서판의 규칙</h3>
+  <div class="tbl-wrap">
+  <table class="tbl rule">
+    <thead><tr><th>상황</th><th>규칙</th><th>근거</th><th></th></tr></thead>
+    <tbody>
+      <tr><th>칸이 열릴 때</th><td>앞 가설이 완성되면 다음 빈칸이 먼저 보이고, 단서는 그 뒤에 모은다</td><td>기자 사건 녹화</td><td><b class="ev ok">확인</b></td></tr>
+      <tr><th>단서를 넣을 때</th><td>바로 맞는지 검사한다. 맞으면 고정되고, 틀리면 보관함으로 돌아간다</td><td>게임 안 튜토리얼</td><td><b class="ev ok">확인</b></td></tr>
+      <tr><th>가설이 나올 때</th><td>같은 열의 단서가 모두 차면 가설이 나오고, 모든 열이 끝나면 추리가 완료된다</td><td>게임 안 튜토리얼</td><td><b class="ev ok">확인</b></td></tr>
+      <tr><th>사고 공간에서 틀릴 때</th><td>이유를 듣고 다시 고른다. 고른 오답은 회색으로 남는다</td><td>기자 사건 녹화</td><td><b class="ev ok">확인</b></td></tr>
+      <tr><th>기이 사건을 다시 할 때</th><td>배치한 단서와 결말이 초기화되고, 모은 결말 수는 따로 표시된다</td><td>‘다시 추론하기’ 안내 창</td><td><b class="ev ok">확인</b></td></tr>
+      <tr><th>묶음 안의 순서</th><td>한 묶음 안에서는 어느 칸에 넣어도 같다</td><td>녹화에서 순서 때문에 돌아간 단서가 없음</td><td><b class="ev guess">추정</b></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 class="h3">결말이 갈리는 방식: 기이 사건 ‘되살아난 시체의 수수께끼’</h3>
+  <p class="sub">판에는 ‘사고 분기점’이라는 구역이 따로 있고 결말은 3개입니다. <b class="ev ok">확인</b> 갈림길마다 바뀌는 단서는 <b>단 한 장</b>입니다. <b class="ev web">공개 자료</b> <span class="spoil">범인이 나옵니다.</span></p>
+  <div class="tree" aria-label="기이 사건 결말 분기도">
+    <div class="tn common"><b>공통 추리</b><span>단서 7장, 가설 4개</span></div>
+    <div class="fork"><p class="fk">분기점 1. ‘가면 쓴 시신’과 함께 무엇을 놓나</p>
+      <div class="path"><b class="pick">흡혈귀 의식</b><span class="then">밀실 단서 2장</span><div class="tend">보리스가 범인<small>틀린 결말</small></div></div>
+      <div class="path"><b class="pick">상처의 원인</b><span class="then">밀실 단서 2장, 범인의 3시간 단서 3장</span>
+        <div class="fork"><p class="fk">분기점 2. 마지막 한 칸에 무엇을 놓나</p>
+          <div class="path"><b class="pick">지킬의 증언</b><div class="tend">배수진을 친 죄인<small>집사 지킬의 단독 범행. 거의 맞힌 결말</small></div></div>
+          <div class="path"><b class="pick">퍼소의 신체 상태</b><span class="then">단서 2장 더</span><div class="tend true">배후의 죄인<small>에드가 남작이 배후. 진짜 결말</small></div></div>
+        </div></div>
+    </div>
+  </div>
+  <p class="small src">판의 모양과 ‘배수진을 친 죄인’은 직접 플레이한 완성 단서판에서 확인했고, 다른 두 갈래의 단서는 <a href="https://www.gamey.kr/news/articleView.html?idxno=3020414" target="_blank" rel="noopener">게임와이 공략 기사</a>와 <a href="https://silvernia.dev/en/guides/resurrection-mystery/" target="_blank" rel="noopener">Silvernia Archive</a>를 참고했습니다. 일부 단서 이름은 영문을 옮긴 것이라 게임 표기와 다를 수 있습니다.</p>
+
+  <div class="two rules2">
+    <div class="side"><h3>메인과 기이 사건의 차이</h3>
+      <table class="tbl vs">
+        <thead><tr><th></th><th>메인 스토리</th><th>기이 사건</th></tr></thead>
+        <tbody>
+          <tr><th>틀린 단서</th><td>보관함으로 돌려보냄</td><td>분기점에서는 받아 주고 다른 결말로 보냄</td></tr>
+          <tr><th>결말</th><td>1개</td><td>3개를 모음</td></tr>
+          <tr><th>다시 하기</th><td>버튼 없음</td><td>판을 초기화하고 재도전</td></tr>
+          <tr><th>틀렸을 때 얻는 것</th><td>없음</td><td>새로운 이야기와 수집 1칸</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure><a class="shot" href="img/rc_redo.jpg" target="_blank"><img src="img/rc_redo.jpg" alt="다시 추론하면 배치된 단서와 결말이 초기화된다는 확인 창" loading="lazy"></a><figcaption>다시 추론하기 안내 창. 초기화되지만 새로운 결말을 추론할 수 있다고 알려 줌</figcaption></figure>
+  </div>
+
+  <h3 class="h3">이 규칙을 데이터로 옮기면</h3>
+  <p class="sub">두 방식은 같은 표로 만들 수 있습니다. 메인은 정답이 하나인 묶음만 쓰고, 기이 사건은 받아 주는 단서가 여럿인 묶음을 섞으면 됩니다. <b class="ev guess">추정</b></p>
+  <div class="tbl-wrap">
+  <table class="tbl schema">
+    <thead><tr><th>표</th><th>담는 내용</th><th>‘되살아난 시체’의 예</th></tr></thead>
+    <tbody>
+      <tr><th>단서</th><td>이름, 그림, 설명, 얻는 곳</td><td>퍼소의 신체 상태</td></tr>
+      <tr><th>묶음</th><td>질문, 칸 수, 받아 주는 단서, 열리는 조건</td><td>분기점 2: 칸 1개, 받아 주는 단서 2장</td></tr>
+      <tr><th>연결</th><td>묶음 + 놓은 단서 → 다음 묶음 또는 결말</td><td>지킬의 증언 → ‘배수진을 친 죄인’</td></tr>
+      <tr><th>가설</th><td>쪽지 문장, 연출, 대사</td><td>“그때 사람들이 저택 밖으로 옮긴 건 사망자가 아니라…”</td></tr>
+      <tr><th>결말</th><td>이름, 진짜 여부, 회고 글, 수집 여부</td><td>3개, 진짜 결말 1개</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 class="h3">왜 이렇게 만들었을까</h3>
+  <p class="sub">개발 의도를 밝힌 자료는 찾지 못해 화면에서 거꾸로 짐작했습니다. <b class="ev guess">추정</b></p>
+  <div class="rules">
+    <article><h4>메인은 막히지 않게</h4><p>모두가 지나가는 이야기라 한 곳에서 막히면 떠날 수 있습니다. 단서를 딱 맞게 주어 누구나 넘어가게 했다고 봅니다.</p></article>
+    <article><h4>기이 사건은 틀려도 재미있게</h4><p>골라서 하는 콘텐츠라 어려워도 됩니다. 오답에도 결말을 주어 실패가 아니라 수집으로 느끼게 합니다.</p></article>
+    <article><h4>갈림길은 단서 한 장만</h4><p>앞의 추리를 함께 쓰면 적은 분량으로 결말 셋을 만들 수 있고, 플레이어도 무엇이 결론을 바꿨는지 바로 압니다.</p></article>
   </div>
 
   <h3 class="h3">단서판은 콘텐츠마다 따로 있다</h3>
@@ -776,7 +876,7 @@
       <li>디시인사이드, 아카라이브, 에펨코리아, 레딧 등은 자동 수집을 막고 있어 포함하지 못했습니다. 서브컬처 전문 커뮤니티의 반응이 빠진 것이 이 조사의 한계입니다.</li>
       <li>추리가 들어간 퀘스트는 팬 사이트 tooltip.gg의 퀘스트 목록(136개)으로 분류했습니다. 공식 자료가 아니므로 개수는 1.0 기준 참고값입니다.</li>
         <li>숨겨진 일화의 위치는 아카라이브 공략 글 1건을 참고했고, 해금 조건(‘식사 사이’ 완료)은 직접 플레이로 확인했습니다.</li>
-        <li>직접 플레이 녹화: 2026-12-22~23, 6개 영상 약 2시간. 사이트의 영상과 화면은 모두 이 녹화에서 가져왔고, 계정 번호는 가렸습니다.</li>
+        <li>직접 플레이 녹화: 맵 추리는 2026-12-22~23에 찍은 6개 영상(약 2시간), 메인 사건은 12-14~15에 찍은 녹화를 썼습니다. 사이트의 영상과 화면은 모두 직접 찍은 것입니다.</li>
         <li>모든 인용은 원문 확인 후 요약했고, 작성자 닉네임은 기록하지 않았습니다.</li>
     </ul>
   </details>

@@ -362,6 +362,44 @@ details.more .tbl{margin:18px 0}
 @keyframes pulse{50%{fill:rgba(154,143,224,.3)}}
 
 
+/* 02 역기획: 근거 표시, 사건 따라가기, 분기도 */
+.ev{display:inline-block;font-size:11.5px;line-height:1.5;font-weight:700;padding:0 7px;border:1px solid var(--blue);color:var(--blue);white-space:nowrap}
+.ev.ok{background:var(--blue);color:#fff}
+.ev.guess{border-style:dashed;border-color:var(--ink2);color:var(--ink2)}
+.evkey{display:flex;flex-wrap:wrap;gap:8px 26px;font-size:13px;color:var(--ink2);margin:16px 0 32px}
+.evkey .ev{margin-right:6px}
+.spoil{color:var(--red);font-weight:500}
+.trace{list-style:none;margin:28px 0 0;padding:0;border-top:2px solid var(--rule)}
+.trace li{display:grid;grid-template-columns:300px minmax(0,1fr) 210px;gap:28px;padding:20px 0;border-bottom:1px solid var(--line);align-items:start}
+.trace .shot{display:block;aspect-ratio:16/9;margin:0}
+.trace h4{font-size:17px;margin-bottom:6px}
+.trace p{font-size:14px;line-height:1.75}
+.trace .judge{border-left:1px solid var(--line);padding-left:18px;font-size:13.5px;color:var(--ink2)}
+.trace .judge b{display:block;font-size:12.5px;font-weight:500}
+.trace .judge.on{border-left:3px solid var(--blue);padding-left:16px;color:var(--ink)}
+.trace .judge.on b{color:var(--blue);font-weight:700}
+.data tbody th{width:15%}
+.data td:nth-last-child(4),.data td:nth-last-child(3),.data td:nth-last-child(2),.data th:nth-child(3),.data th:nth-child(4),.data th:nth-child(5){text-align:center;white-space:nowrap;padding-right:14px}
+.data td:last-child{width:34%}
+.rule tbody th{width:20%}.rule td:last-child{text-align:right}
+.schema tbody th{width:12%}
+.vs tbody th{width:26%}
+.tree{display:flex;align-items:center;gap:22px;margin-top:28px;border-top:2px solid var(--rule);border-bottom:1px solid var(--rule);padding:28px 0;font-size:13.5px;line-height:1.6}
+.tree .common{flex:none;width:120px}
+.tree .common b,.tree .common span{display:block}
+.tree .common span,.tree .then{color:var(--ink2)}
+.fork{flex:1;min-width:0;border-left:2px solid var(--rule);padding-left:20px}
+.fk{font-weight:700;font-size:13.5px;color:var(--blue);margin-bottom:6px}
+.path{display:flex;align-items:center;gap:16px;padding:12px 0}
+.path+.path{border-top:1px solid var(--line)}
+.pick{flex:none;width:112px;border:1px solid var(--rule);background:#fff;padding:6px 10px;line-height:1.45}
+.then{flex:1;min-width:0;max-width:130px}
+.tend{margin-left:auto;width:190px;flex:none;font-weight:700;padding:8px 12px;background:#dddbe5}
+.tend small{display:block;font-weight:400;font-size:12px;line-height:1.5}
+.tend.true{background:var(--note)}
+.src{margin-top:14px}
+.two.rules2{align-items:start}
+
 @media (max-width:1080px){
   .wrap{grid-template-columns:minmax(0,1fr);gap:22px;padding:64px 32px 72px}
   .sec-h{position:static}
@@ -402,3 +440,24 @@ details.more .tbl{margin:18px 0}
   .insight,.card.gold{padding:20px 22px}.board .verdict-note{padding:30px 26px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (max-width:1080px){
+.trace li{grid-template-columns:240px minmax(0,1fr)}
+.trace li{grid-template-rows:auto 1fr;row-gap:12px}
+.trace .shot{grid-row:1 / span 2}
+.trace .judge{grid-column:2}
+.tree{flex-direction:column;align-items:stretch}
+.tree .common{width:auto}
+}
+@media (max-width:860px){
+.path{flex-wrap:wrap;gap:8px 14px}
+.path>.fork{flex-basis:100%}
+.then{max-width:none}
+.tend{margin-left:0;width:100%}
+}
+@media (max-width:560px){
+.trace li{grid-template-columns:minmax(0,1fr);gap:12px}
+.trace .shot{grid-row:auto}
+.trace .judge{grid-column:auto}
+.fork{padding-left:14px}
+.data{min-width:720px}.rule,.schema{min-width:560px}
+}
