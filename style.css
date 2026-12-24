@@ -60,4 +60,4 @@ main{padding:28px 20px 64px}h1{font-size:26px}h2{font-size:20px;margin-top:44px}
 .chart>div{grid-template-columns:8.5em 1fr}
 table{font-size:14px}tbody th{width:6.5em}.src{white-space:normal}
 }
-@media(max-width:560px){#sum>div{grid-template-columns:4.6em 1fr}}
+@media(max-width:560px){#sum>div{grid-template-columns:4.6em 1fr}#sum i{padding:0 5px;font-size:13px}}
