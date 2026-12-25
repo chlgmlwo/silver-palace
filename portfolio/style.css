@@ -180,3 +180,9 @@ header,.lead,.track,.body,.graph,.proof,.nx .fork,.nx .foot,.next,.pad,.night,.b
 .lk{overflow:visible}.lk .looks{display:block;min-width:0}.looks tbody{display:block}.looks thead{position:absolute;clip-path:inset(50%)}.looks tr{display:grid;grid-template-columns:44% 1fr;gap:0 16px;align-content:center;padding:14px 0;border-bottom:1px solid var(--rule)}.nx .looks tr>*{padding:0;border:0;width:auto;grid-column:2}.nx .looks td:nth-child(2){grid-area:1/1/4/2;width:auto}.looks img{width:100%}.nx .looks td:nth-child(3){color:var(--mist)}.nx .looks th,.nx .looks td{line-height:1.45}}
 .nx #intent dl,.nx #intent dd{max-width:none}
 @media(max-width:1180px){.nx #intent{grid-template-columns:minmax(0,1fr)}}
+/* 예시 사건 */
+.nx #sample{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:56px;align-items:center}.nx #sample p{margin:14px 0 0;color:var(--mist);line-height:1.75}
+.nx .snap{position:relative;margin:0;border:0;background:#e4e3ec;padding:12px 12px 14px;box-shadow:0 10px 22px #0007}.snap img{display:block;width:100%;height:auto}.nx .snap figcaption{color:#a31f2d;font-size:27px;padding:12px 4px 0;text-align:center}
+@media(max-width:1180px){.nx #sample{grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:44px}}
+@media(max-width:900px){.nx #sample{grid-template-columns:minmax(0,1fr);gap:28px}.nx .snap figcaption{font-size:23px}}
+.nx .snap::before{top:-13px}
