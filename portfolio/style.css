@@ -142,3 +142,14 @@ header,.lead,.track,.body,.graph,.proof,.nx .fork,.nx .foot,.next,.pad,.night,.b
 @media(max-width:760px){.nx h2.big{font-size:21px}.nx .jump{padding:22px 20px 0}.steps6,.wideduo{grid-template-columns:minmax(0,1fr)}.steps6{grid-auto-rows:auto;gap:26px}.steps6 svg{left:50%;width:2px;background:var(--red)}.steps6 path{display:none}.hand{font-size:23px}.pic .hand{font-size:19px}.bd .hand{font-size:16px}.two .hand{font-size:17px}.nx [id]{scroll-margin-top:110px}.tree{font-size:12.5px;line-height:1.35}.tree b{width:90%;padding:7px 6px}.tree small{font-size:11px}}
 .nx .jump+#opinion .graph{padding-top:30px}.pic{overflow:hidden}
 @media(max-width:760px){.steps6 li>.hand{bottom:35px;padding:6px 14px 4px;font-size:21px}}
+/* 폴라로이드와 테이프: 증거 사진에만 쓴다. 테이프 색은 게임 단서판 모서리의 빛바랜 연두색 */
+.steps6 li{padding:11px 11px 16px;box-shadow:0 10px 22px #0007}.steps6 li,.print,.nx .card{transform:rotate(var(--r,-1.2deg))}
+.steps6 li:nth-of-type(2){--r:1deg}.steps6 li:nth-of-type(3){--r:.8deg}.steps6 li:nth-of-type(4){--r:-1.4deg}.steps6 li:nth-of-type(5){--r:-.7deg}.steps6 li:nth-of-type(6){--r:1.3deg}
+.steps6 li::before,.print::before,.nx .card::before{content:"";position:absolute;z-index:2;top:-13px;left:42%;width:92px;height:27px;background:#b4b88ce6;transform:rotate(-3deg);clip-path:polygon(2% 0,98% 4%,100% 22%,97% 40%,100% 62%,98% 100%,1% 96%,3% 74%,0 55%,3% 30%)}
+.steps6 li:nth-of-type(even)::before{left:auto;right:-22px;top:4px;transform:rotate(38deg)}.steps6 li:nth-of-type(3)::before,.steps6 li:nth-of-type(5)::before{left:-24px;top:5px;transform:rotate(-40deg)}
+.steps6 p{font-size:15px}.steps6 p b{font-family:var(--hand);font-weight:400;font-size:28px;line-height:1.1;margin-bottom:2px}
+.print{overflow:visible;border-width:9px 9px 30px;box-shadow:0 10px 22px #0007}.ev:nth-child(even) .print{--r:1.4deg}.two .print+.print{--r:1.6deg}.print::before{top:-22px;left:36%}.two .print::before{width:66px;height:22px;top:-19px}.ev h2{margin-top:26px}
+#result .proof{gap:24px 0;padding-top:8px}.nx .card{position:relative;padding:9px 14px 9px 9px;box-shadow:0 8px 18px #0007;--r:-.7deg}.nx .card:nth-of-type(4n+3){--r:.8deg}.nx .card::before{left:-20px;top:3px;width:66px;height:21px;transform:rotate(-40deg)}
+.proof i{background:var(--red)}.nx .proof i::after{background:var(--red);border-radius:50%}
+@media(max-width:760px){.steps6 li,.print,.nx .card{--r:-.6deg}.steps6 li:nth-of-type(even),.two .print+.print{--r:.7deg}.steps6 li:nth-of-type(n)::before{left:38%;right:auto;top:-12px;width:80px;height:23px;transform:rotate(-3deg)}.nx .card::before{left:30px;top:-10px;transform:rotate(-4deg)}.steps6 p b{font-size:25px}}
+@media(max-width:760px){#result .proof{gap:0}.nx .proof i{height:26px}}
