@@ -3,13 +3,16 @@ const $=s=>document.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s
 /* 의뢰 진행에서는 아래 버튼이 다음 단계로 넘긴다 */
 const P=$$('.panel'),T=$('.steps'),now=()=>P.findIndex(p=>!p.hidden);
 const label=()=>{const n=P[now()+1];N.textContent='다음: '+(n?n.dataset.n:'제작과 검토')};
-/* 메뉴 */
+/* 메뉴: 표지에서 고른 쪽만 보여 준다 */
+let part='a';const G=$$('nav div'),W=$('#swap');
 const S=$$('main>section'),A=$$('nav a'),N=$('#next');
 const show=()=>{const k=Math.max(0,S.findIndex(s=>'#'+s.id===location.hash));
 S.forEach((s,i)=>{s.hidden=i!==k;if(i!==k)$$('video',s).forEach(v=>v.pause())});
+const s=S[k];document.body.classList.toggle('home',!k);part=s.dataset.p||part;G.forEach(g=>g.hidden=g.dataset.p!==part);
+$('#pn').textContent=part==='a'?'역기획':'신규 콘텐츠';W.textContent=part==='a'?'신규 콘텐츠 보기':'역기획 보기';W.hash=part==='a'?'#idea':'#game';
 A.forEach(a=>a.hash==='#'+S[k].id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-const n=$('nav'),a=$('nav [aria-current]');n.scrollLeft=a.offsetLeft-n.offsetLeft-20;
-const t=S[k+1]||S[0];N.href='#'+t.id;N.textContent=(S[k+1]?'다음: ':'처음으로: ')+t.dataset.t;if(S[k].id==='play')label();scrollTo(0,0)};
+const n=$('nav'),a=$('nav [aria-current]');if(a)n.scrollLeft=a.offsetLeft-n.offsetLeft-20;
+const t=S[k+1]||S[0];N.href='#'+t.id;N.textContent=!S[k+1]?'표지로 돌아가기':s.id==='result'?'이어서 신규 콘텐츠 보기':'다음: '+t.dataset.t;if(S[k].id==='play')label();scrollTo(0,0)};
 /* 하나만 눌린 상태로 */
 const press=(box,b)=>$$('button',box).forEach(x=>x.setAttribute('aria-pressed',x===b));
 /* 엔딩 갈림길 */
