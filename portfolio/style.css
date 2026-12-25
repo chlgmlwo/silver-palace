@@ -153,3 +153,7 @@ header,.lead,.track,.body,.graph,.proof,.nx .fork,.nx .foot,.next,.pad,.night,.b
 .proof i{background:var(--red)}.nx .proof i::after{background:var(--red);border-radius:50%}
 @media(max-width:760px){.steps6 li,.print,.nx .card{--r:-.6deg}.steps6 li:nth-of-type(even),.two .print+.print{--r:.7deg}.steps6 li:nth-of-type(n)::before{left:38%;right:auto;top:-12px;width:80px;height:23px;transform:rotate(-3deg)}.nx .card::before{left:30px;top:-10px;transform:rotate(-4deg)}.steps6 p b{font-size:25px}}
 @media(max-width:760px){#result .proof{gap:0}.nx .proof i{height:26px}}
+.steps6.three{gap:32px}.three li:last-child{padding-bottom:58px}.three li:last-child>.hand{right:auto;left:14px;bottom:12px}
+@media(min-width:761px){.steps6.three{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.three li:last-child>.hand{bottom:14px}}
+@media(min-width:761px){.steps6.three li:nth-of-type(2)::before{right:auto;left:36%;top:-13px;transform:rotate(2deg)}.steps6.three li:nth-of-type(3)::before{left:auto;right:-22px;top:4px;transform:rotate(38deg)}}
