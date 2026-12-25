@@ -6,42 +6,20 @@ const label=()=>{const n=P[now()+1];N.textContent='다음: '+(n?n.dataset.n:'제
 /* 메뉴: 표지에서 고른 쪽만 보여 준다 */
 let part='a';const G=$$('nav div'),W=$('#swap');
 const S=$$('main>section'),A=$$('nav a'),N=$('#next');
-const show=()=>{const k=Math.max(0,S.findIndex(s=>'#'+s.id===location.hash));
-S.forEach((s,i)=>{s.hidden=i!==k;if(i!==k)$$('video',s).forEach(v=>v.pause())});
+/* 합친 페이지 안의 소제목 주소도 그 페이지를 연다 */
+const show=()=>{const h=location.hash==='#game'?'#story':location.hash,t0=h.length>1&&document.getElementById(h.slice(1)),k=Math.max(0,S.findIndex(s=>s.contains(t0||null)));
+S.forEach((s,i)=>{s.hidden=i!==k;if(i!==k)$$('video',s).forEach(v=>{if(!v.paused)v.dataset.auto=1;v.pause()})});
 const s=S[k];document.body.classList.toggle('home',!k);part=s.dataset.p||part;G.forEach(g=>g.hidden=g.dataset.p!==part);
-$('#pn').textContent=part==='a'?'역기획':'신규 콘텐츠';W.textContent=part==='a'?'신규 콘텐츠 보기':'역기획 보기';W.hash=part==='a'?'#idea':'#game';
+$('#pn').textContent=part==='a'?'역기획':'신규 콘텐츠';W.textContent=part==='a'?'신규 콘텐츠 보기':'역기획 보기';W.hash=part==='a'?'#idea':'#story';
 A.forEach(a=>a.hash==='#'+S[k].id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
 const n=$('nav'),a=$('nav [aria-current]');if(a)n.scrollLeft=a.offsetLeft-n.offsetLeft-20;
-tv();const t=S[k+1]||S[0];N.href='#'+t.id;N.textContent=!S[k+1]?'표지로 돌아가기':s.id==='result'?'이어서 신규 콘텐츠 보기':'다음: '+t.dataset.t;if(S[k].id==='play')label();scrollTo(0,0)};
-/* 큰 장면과 단계: [이름, 파일, 설명, 핵심, 금색 여부] */
-const scene=(shot,line,D,sub,first)=>{const B=$(shot),K=$(line),R=B.parentElement.querySelector('.now');
-B.innerHTML=D.map(d=>/mp4$/.test(d[1])?`<video src="img/${d[1]}" poster="img/${d[1].replace('mp4','jpg')}" controls muted loop playsinline preload="none" aria-label="${d[0]} 영상"></video>`:`<img src="img/${d[1]}" alt="${d[0]} 화면">`).join('');
-K.innerHTML=D.map(d=>`<button class="${d[4]?'yes':''}">${d[0]}<small>${sub(d)}</small></button>`).join('');
-const go=k=>{[...B.children].forEach((x,i)=>x.classList.toggle('on',i===k));$$('button',K).forEach((x,i)=>x.setAttribute('aria-pressed',i===k));
-R.querySelector('h2').textContent=D[k][0];R.querySelector('p').textContent=D[k][2];const j=R.querySelector('.judge');j.querySelector('span').textContent=D[k][3];j.classList.toggle('yes',!!D[k][4]);tv()};
-K.onclick=e=>{const b=e.target.closest('button');if(b)go($$('button',K).indexOf(b))};go(first)};
-/* 보이는 장면의 영상만 재생 */
-function tv(){$$('#s2 video').forEach(v=>v.classList.contains('on')&&location.hash==='#clue'&&!matchMedia('(prefers-reduced-motion:reduce)').matches?v.play().catch(()=>{}):v.pause())}
-scene('#s1','#l1',[
-['현장 조사','rc_scene.jpg','시신 주변 다섯 곳을 살피면 단서 두 장으로 묶입니다. 남은 개수가 화면에 나옵니다.','없음. 표시된 곳을 다 보면 됩니다'],
-['추격과 심문','rc_talk.jpg','수상한 청년을 쫓아가 싸우고, 심문해서 ‘건달의 증언’을 얻습니다.','없음. 전투와 대화로 진행됩니다'],
-['물건 관찰','rc_object.jpg','떨어진 하이힐을 돌려 보며 세 군데를 찾습니다. 시신에 있던 물질이 여기에도 묻어 있습니다.','어디를 볼지 직접 찾습니다',1],
-['단서판','board_fill.jpg','빈칸 5개에 단서 5장을 넣으면 가설이 나옵니다. 다섯 장을 넣는 데 약 8초가 걸렸습니다.','없음. 칸과 단서의 수가 같습니다'],
-['뒤집히는 가설','rc_hypo.jpg','부검과 실험으로 단서 세 장을 더 채우면 “시신은 그림이 아니다”로 가설이 바뀝니다. 그림은 죽은 줄 알았던 기자입니다.','없음. 빈칸이 다음 목표를 알려 줍니다'],
-['사고 공간','rc_mind.jpg','골목을 다시 만들어 사건 순서를 되짚습니다. 틀리면 탐정이 이유를 말하고 다시 묻습니다.','세 답 중 하나를 고릅니다',1]],d=>d[4]?'직접 판단':'안내대로',2);
-scene('#s2','#l2',[
-['보물찾기 대리인','riddle_marker.mp4','암호문을 읽고 가리키는 장소를 찾는 퀘스트입니다. 암호문을 닫자마자 323m 앞에 마커가 뜨고, 탐정이 위치까지 설명합니다.','마커',1],
-['진주의 암호','pearl_answer.mp4','암호가 가리키는 가게를 찾는 퀘스트입니다. 답을 생각하기 전에 탐정이 가게 이름을 말해 버립니다.','탐정의 대사',1],
-['숨겨진 일화','werehound_track.mp4','“카페 윌리 대각선 방향의 골목”처럼 거리를 보며 찾는 좋은 힌트가 있습니다. 하지만 남은 거리가 계속 표시돼 숫자만 따라가면 됩니다.','남은 거리',1]],d=>d[3],0);
-$('#cards').innerHTML=[['은화 도난',7],['기자의 죽음',10],['왕립 은행 도난',5],['신예 탐정 사망',6],['신데렐라 사건',12]].map(([n,k])=>`<div><b>${n}</b><span aria-hidden="true">${'<i></i>'.repeat(k)}</span><em>칸 ${k}개, 남은 단서 없음</em></div>`).join('');
+const t=S[k+1]||S[0];N.href='#'+t.id;N.textContent=!S[k+1]?'표지로 돌아가기':s.id==='voice'?'이어서 신규 콘텐츠 보기':'다음: '+t.dataset.t;if(S[k].id==='play')label();t0&&t0!==s?t0.scrollIntoView():scrollTo(0,0)};
+/* 영상은 화면에 들어오면 소리 없이 재생하고, 나가면 멈춘다. 직접 멈춘 영상은 다시 틀지 않는다 */
+const quiet=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const eye=new IntersectionObserver(q=>q.forEach(({target:v,isIntersecting:on})=>{if(on&&!v.dataset.off&&!quiet)v.play().catch(()=>{});else if(!on){v.dataset.auto=1;v.pause()}}),{threshold:.3});
+$$('.nx video').forEach(v=>{eye.observe(v);v.onpause=()=>{if(v.dataset.auto)delete v.dataset.auto;else if(!v.ended&&v.offsetParent)v.dataset.off=1};v.onplay=()=>delete v.dataset.off});
 /* 하나만 눌린 상태로 */
 const press=(box,b)=>$$('button',box).forEach(x=>x.setAttribute('aria-pressed',x===b));
-/* 엔딩 갈림길 */
-const f1=$('#f1'),f2=$('#f2'),on=b=>$$('button',b).findIndex(x=>x.getAttribute('aria-pressed')==='true');
-const fork=()=>{const v=on(f1)===0;$$('button',f2).forEach(b=>b.disabled=v);
-const [a,b,d]=v?['일반 엔딩','보리스가 범인','첫 갈림길에서 끝나 두 번째 갈림길이 나오지 않는다']:on(f2)?['진엔딩','배후의 죄인','집사 지킬의 뒤에 에드가 남작이 있었다']:['일반 엔딩','배수진을 친 죄인','집사 지킬이 혼자 저지른 일이다'];
-$('#fend').innerHTML=`<b>${a}</b><strong>${b}</strong><span>${d}</span>`};
-[f1,f2].forEach(x=>x.onclick=e=>{const b=e.target.closest('button');if(b){press(x,b);fork()}});fork();
 /* 의견 막대 */
 const bars=(id,d)=>$(id).innerHTML=d.map(([n,g,b])=>`<div><b>${n}</b><p><i class="g" style="width:${g*1.2}%"></i>${g}</p><p><i class="b" style="width:${b*1.2}%"></i>${b}</p></div>`).join('');
 bars('#b1',[['커뮤니티',25,18],['구글 플레이',34,12],['유튜브',26,29]]);
