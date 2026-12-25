@@ -36,15 +36,15 @@ const V=$('#cover'),L=$('#loop'),X=$('#shots'),calm=matchMedia('(prefers-reduced
 const D={};/* 받아 둔 장면 */
 const load=k=>fetch(`img/${k}.mp4?v=6`).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{const v=document.createElement('video');v.muted=v.playsInline=true;v.preload='auto';v.loop=k[0]==='h';v.src=URL.createObjectURL(b);X.append(v);v.oncanplay=()=>{v.oncanplay=null;D[k]=v;move()}}).catch(()=>{});
 let at='',want='',run=null,leave='',seq=0;
-/* 새 장면의 첫 그림이 준비된 뒤에 바꿔 깜빡이지 않게 한다 */
-const play=(v,end)=>{const n=++seq;v.currentTime=0;v.playbackRate=1;v.onended=end||null;const on=()=>{if(n!==seq)return;$$('video',X).forEach(x=>{x.classList.toggle('cur',x===v);if(x!==v)x.pause()})};
+/* 새 장면을 앞 장면 위에 올리고, 화면에 나온 것이 확실해진 뒤에 앞 장면을 치운다(바로 치우면 처음 한 번 빈 화면이 비친다) */
+const play=(v,end)=>{const n=++seq;v.currentTime=0;v.playbackRate=1;v.onended=end||null;const on=()=>{if(n!==seq)return;$$('video',X).forEach(x=>{if(x===v){x.classList.remove('prev');x.classList.add('cur')}else{x.pause();if(x.classList.contains('cur'))x.classList.replace('cur','prev');else x.classList.remove('prev')}});setTimeout(()=>{if(n===seq)$$('.prev',X).forEach(x=>x.classList.remove('prev'))},200)};
 v.requestVideoFrameCallback?v.requestVideoFrameCallback(on):v.onplaying=on;v.play().catch(()=>{if(n===seq&&end)end()})};
 const out=()=>{const h=leave;if(!h||V.classList.contains('leaving'))return;V.classList.add('leaving');setTimeout(()=>{location.hash=h},300)};
 const move=()=>{if(run){if(run.to!==want)run.v.playbackRate=1.8;return}
-if(at===want){if(leave&&at)return out();if(at){const v=D['hold_'+at];if(v&&!v.classList.contains('cur'))play(v)}else{seq++;$$('video',X).forEach(v=>v.classList.remove('cur'))}return}
+if(at===want){if(leave&&at)return out();if(at){const v=D['hold_'+at];if(v&&!v.classList.contains('cur'))play(v)}else{seq++;$$('video',X).forEach(v=>v.classList.remove('cur','prev'))}return}
 const v=D[at&&want?'pick_'+at+want:at?'back_'+at:'pick_'+want];if(!v)return;
 const to=want;run={v,to};if(to)V.dataset.on=to;else delete V.dataset.on;play(v,()=>{if(!run||run.v!==v)return;run=null;at=to;move()})};
-const rest=()=>{seq++;at=want=leave='';run=null;delete V.dataset.on;V.classList.remove('leaving');$$('video',X).forEach(v=>{v.pause();v.classList.remove('cur')});if(!calm&&document.body.classList.contains('home'))L.play().catch(()=>{});else L.pause()};
+const rest=()=>{seq++;at=want=leave='';run=null;delete V.dataset.on;V.classList.remove('leaving');$$('video',X).forEach(v=>{v.pause();v.classList.remove('cur','prev')});if(!calm&&document.body.classList.contains('home'))L.play().catch(()=>{});else L.pause()};
 if(!calm)(mouse?['pick_a','pick_b','hold_a','hold_b','pick_ab','pick_ba','back_a','back_b']:['pick_a','pick_b']).forEach(load);
 let tm;const aim=(k,ms)=>{clearTimeout(tm);tm=setTimeout(()=>{if(!leave){want=k;move()}},ms)};
 $$('.half').forEach(a=>{const k=a.dataset.k;
