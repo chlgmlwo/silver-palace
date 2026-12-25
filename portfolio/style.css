@@ -100,3 +100,24 @@ dl.now div{display:grid;grid-template-columns:6.4em 1fr;padding:10px 0;border-to
 .track,.track.three{grid-template-columns:1fr 1fr;height:auto;padding:8px 20px 0;gap:4px 14px}.track button{padding-bottom:12px}.track button::before{display:none}.lead,.body,.graph{padding-inline:20px}.lead.in{padding-inline:0}.table{overflow-x:auto}.wide{width:760px;max-width:none}.nx .stack td,.nx .stack td:first-child{border:0;padding:2px 0;width:auto}.nx .fork,.nx .foot{padding-inline:20px}.sky{height:62vh;min-height:400px;padding:0 20px 24px}.cards div{grid-template-columns:1fr}.cards em{grid-column:1}.nx table{font-size:15px}.nx th,.nx td{padding-right:12px}.quote li{font-size:17px}
 .proof{grid-template-columns:minmax(0,1fr);gap:0;padding-inline:20px}.proof i{width:1px;height:22px;margin-left:22px}.proof i::after{right:-5px;top:auto;bottom:0}.nx .rule{padding:8px 0 34px}.nx .card{grid-template-columns:110px 1fr;gap:14px}.next{padding-inline:20px}}
 @media(max-width:350px){.logo{gap:8px}.logo img{width:72px}.logo span{padding-left:8px}.swap{margin-right:12px;padding-inline:8px}}
+/* 크기와 여백: 내용은 가운데 1120px 안에만 둔다. 화면이 커져도 글자는 커지지 않는다 */
+:root{--g:max(24px,calc((100vw - 1136px)/2))}
+body,.nx{font-size:15px}.nx h1,.pad h1,.board h1,.night h1{font-size:26px;line-height:1.4}.top h1{font-size:30px}.nx h2,h2{font-size:20px;line-height:1.45}h3,.why dt,.trio b{font-size:16px}
+.nx table,.nx .fork h3,.track button,.swap,.logo span,nav a,.btn,.end span{font-size:14px}.nx table{font-size:15px}.top p,.quote li,.nx .rule,.next,.sum,.fork .note,.visit b,.ends .note b{font-size:16px}.end strong{font-size:18px}.steps button{font-size:15px}figcaption b{font-size:15px}
+.nx .tiny,.nx .foot,.quote span,.track small,.judge b,.small,.key,.twin figcaption,.duo figcaption,figcaption,.cards em,.by,.note b,.card b,.mk em{font-size:13px}
+@media(min-width:761px){
+header,.lead,.track,.body,.graph,.proof,.nx .fork,.nx .foot,.next,.pad,.night,.board,.top,.desk{padding-inline:var(--g)}
+.body{max-width:none;padding-block:64px 88px;gap:72px}.body.solo{padding-top:44px}.pad,.night,.board{padding-block:44px}.top{min-height:400px}.tall{min-height:440px}
+.steps{padding-inline:var(--g)}
+.scene,#game .scene{margin-inline:var(--g);padding-top:40px;height:auto;grid-template-columns:minmax(0,1fr) 316px;gap:36px}.shot{aspect-ratio:16/9;align-self:start}.shot::after,#s2::after{display:none}.scene .say{padding:0;min-height:432px}.now{padding:20px 0 0}
+.track{height:auto;padding-block:20px 0}
+.duo{grid-template-columns:300px minmax(0,1fr);gap:24px 64px}.duo figure{max-width:640px}
+.lead{grid-template-columns:minmax(0,1fr);gap:10px;padding-block:44px 24px}.lead.in{padding:0 0 20px}
+.table{background:none;padding-inline:var(--g)}.wide{max-width:none}
+.sky{height:400px;margin:40px var(--g) 0;padding:0 28px 26px}
+.twin{gap:20px}.graph{gap:12px 64px}.proof{gap:14px 0;grid-template-columns:minmax(0,1.15fr) 72px minmax(0,1fr)}.nx .card{grid-template-columns:140px 1fr}.next{padding-block:24px}
+.nx th,.nx td{padding-block:11px}.cards i{width:38px;height:28px}.cards{gap:20px}.nx .bars i{height:18px}
+}
+@media(min-width:761px) and (max-width:1000px){header{padding-inline:0}.scene,#game .scene{grid-template-columns:minmax(0,1fr) 280px;gap:24px}.duo{grid-template-columns:240px minmax(0,1fr);gap:24px 36px}}
+@media(max-width:760px){.nx h1,.pad h1,.board h1,.night h1{font-size:23px}.nx h2,h2{font-size:19px}}
+#map{display:flow-root}
