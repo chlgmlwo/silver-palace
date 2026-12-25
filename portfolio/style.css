@@ -163,3 +163,4 @@ header,.lead,.track,.body,.graph,.proof,.nx .fork,.nx .foot,.next,.pad,.night,.b
 .nx .gap2{margin:40px 0 10px}#table h3{margin:26px 0 6px}.scroll .data{width:100%}
 @media(max-width:760px){.pin{width:18px;height:18px;margin:-9px 0 0 -9px;font-size:11px;line-height:18px}.pins{grid-template-columns:1fr}.scroll{overflow-x:auto}.scroll .data{min-width:560px}}
 .nx .three li{padding-bottom:58px}.nx .three li>.hand{right:auto;left:14px;bottom:12px}.nx .three li>.plain{left:15px;padding:9px 0 7px;color:#5b5673}.three li>.plain::before{display:none}
+.nx .lead.op{padding-block:36px 0}.nx .jump+#opinion .lead.op+.graph{padding-top:22px}
