@@ -34,7 +34,7 @@ T.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const k=(P.find
 /* 표지: 커서를 대면 그 탐정에게 다가가고, 누르면 내용으로 넘어간다 */
 const V=$('#cover'),L=$('#loop'),X=$('#shots'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,mouse=matchMedia('(hover:hover)').matches;
 const D={};/* 받아 둔 장면 */
-const load=k=>fetch(`img/${k}.mp4?v=5`).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{const v=document.createElement('video');v.muted=v.playsInline=true;v.preload='auto';v.loop=k[0]==='h';v.src=URL.createObjectURL(b);X.append(v);v.oncanplay=()=>{v.oncanplay=null;D[k]=v;move()}}).catch(()=>{});
+const load=k=>fetch(`img/${k}.mp4?v=6`).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{const v=document.createElement('video');v.muted=v.playsInline=true;v.preload='auto';v.loop=k[0]==='h';v.src=URL.createObjectURL(b);X.append(v);v.oncanplay=()=>{v.oncanplay=null;D[k]=v;move()}}).catch(()=>{});
 let at='',want='',run=null,leave='',seq=0;
 /* 새 장면의 첫 그림이 준비된 뒤에 바꿔 깜빡이지 않게 한다 */
 const play=(v,end)=>{const n=++seq;v.currentTime=0;v.playbackRate=1;v.onended=end||null;const on=()=>{if(n!==seq)return;$$('video',X).forEach(x=>{x.classList.toggle('cur',x===v);if(x!==v)x.pause()})};
