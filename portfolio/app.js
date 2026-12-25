@@ -31,7 +31,16 @@ const step=k=>{P.forEach((p,i)=>p.hidden=i!==k);$$('button',T).forEach((b,i)=>{b
 N.onclick=e=>{if(location.hash==='#play'&&P[now()+1]){e.preventDefault();step(now()+1);T.scrollIntoView();$('#t'+now()).focus({preventScroll:true})}};
 T.onclick=e=>{const b=e.target.closest('button');if(b)step(+b.id.slice(1))};
 T.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const k=(P.findIndex(p=>!p.hidden)+d+P.length)%P.length;step(k);$('#t'+k).focus()}};step(0);
-addEventListener('hashchange',show);show();
+/* 표지: 고른 탐정에게 다가간 뒤 내용으로 넘어간다 */
+const V=$('#cover'),L=$('#loop'),Z=$('#zoom'),calm=matchMedia('(prefers-reduced-motion:reduce)');
+const rest=()=>{V.classList.remove('zooming','leaving');Z.pause();if(!calm.matches&&document.body.classList.contains('home'))L.play().catch(()=>{});else L.pause()};
+const H=$$('.half');let busy=0;
+/* 영상을 미리 받아 두어 누르자마자 재생한다 */
+if(!calm.matches)H.forEach(a=>fetch(a.dataset.v).then(r=>r.ok?r.blob():null).then(b=>{if(b)a.v=URL.createObjectURL(b)}).catch(()=>{}));
+H.forEach((a,i)=>a.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||calm.matches||!a.v)return;e.preventDefault();if(busy)return;busy=1;
+const go=()=>{if(busy!==1)return;busy=2;V.classList.add('leaving');setTimeout(()=>{busy=0;location.hash=a.hash},300)};
+const t=setTimeout(go,2200);Z.style.setProperty('--z',i?'78%':'24%');Z.src=a.v;Z.onplaying=()=>V.classList.add('zooming');Z.onended=()=>{clearTimeout(t);go()};Z.play().catch(()=>{clearTimeout(t);go()})});
+addEventListener('hashchange',()=>{show();rest()});show();rest();
 /* 책상 */
 const C=[
 {n:'사라진 목걸이',l:[
