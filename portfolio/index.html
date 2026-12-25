@@ -4,7 +4,7 @@
 <meta name="claude:search" content="실버 팰리스를 역기획하고 신규 콘텐츠 '탐정 사무소 의뢰'를 제안하는 게임 기획 포트폴리오 사이트. 게임의 탐정 선택 장면으로 만든 표지에서 역기획과 신규 콘텐츠 중 하나를 고르고, 메뉴로 추리 분석, 맵 분석, 유저 반응, 제안, 의뢰 진행, 제작과 검토를 오가며 읽고, 엔딩 갈림길과 의뢰서 고르기, 관찰 표식 비교를 직접 눌러 볼 수 있다. 밤하늘 보라와 은빛 바탕에 게임 화면을 크게 쓴다.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;800&display=swap">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head><body>
 <header><a class="logo" href="#cover"><img src="img/logo.svg" alt="실버 팰리스, 표지로"><span id="pn"></span></a>
 <nav aria-label="목차"><div data-p="a"><a href="#game">플레이 기록</a><a href="#deduce">추리</a><a href="#map">맵</a><a href="#voice">유저 반응</a><a href="#result">결론</a></div><div data-p="b"><a href="#idea">제안</a><a href="#play">의뢰 진행</a><a href="#make">제작과 검토</a></div><a class="gap" href="#source">자료</a></nav>
@@ -13,11 +13,11 @@
 <main>
 
 <section id="cover" data-t="표지">
-<video id="loop" src="img/pick.mp4" poster="img/pick.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+<video id="loop" src="img/pick.mp4?v=4" poster="img/pick.jpg?v=4" autoplay muted loop playsinline aria-hidden="true"></video>
 <h1><img src="img/logo.svg" alt="실버 팰리스"><span>역기획과 신규 콘텐츠 제안, 최희재</span></h1>
-<a class="half" href="#game" data-v="img/pick_a.mp4"><b>역기획 보기</b><span>추리와 맵을 플레이하고 분석했습니다</span></a>
-<a class="half" href="#idea" data-v="img/pick_b.mp4"><b>신규 콘텐츠 보기</b><span>‘탐정 사무소 의뢰’를 기획했습니다</span></a>
-<video id="zoom" muted playsinline preload="auto" aria-hidden="true"></video>
+<a class="half" href="#game" data-k="a"><b>역기획 보기</b><span>추리와 맵 분석</span></a>
+<a class="half" href="#idea" data-k="b"><b>신규 콘텐츠 보기</b><span>‘탐정 사무소 의뢰’ 기획</span></a>
+<div id="shots" aria-hidden="true"></div>
 <p>개인 포트폴리오이며 Elementa의 공식 사이트가 아닙니다</p>
 </section>
 
@@ -111,5 +111,5 @@
 </section>
 <a class="next" id="next" href="#deduce"></a>
 </main>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body></html>

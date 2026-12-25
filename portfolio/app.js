@@ -31,15 +31,29 @@ const step=k=>{P.forEach((p,i)=>p.hidden=i!==k);$$('button',T).forEach((b,i)=>{b
 N.onclick=e=>{if(location.hash==='#play'&&P[now()+1]){e.preventDefault();step(now()+1);T.scrollIntoView();$('#t'+now()).focus({preventScroll:true})}};
 T.onclick=e=>{const b=e.target.closest('button');if(b)step(+b.id.slice(1))};
 T.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const k=(P.findIndex(p=>!p.hidden)+d+P.length)%P.length;step(k);$('#t'+k).focus()}};step(0);
-/* 표지: 고른 탐정에게 다가간 뒤 내용으로 넘어간다 */
-const V=$('#cover'),L=$('#loop'),Z=$('#zoom'),calm=matchMedia('(prefers-reduced-motion:reduce)');
-const rest=()=>{V.classList.remove('zooming','leaving');Z.pause();if(!calm.matches&&document.body.classList.contains('home'))L.play().catch(()=>{});else L.pause()};
-const H=$$('.half');let busy=0;
-/* 영상을 미리 받아 두어 누르자마자 재생한다 */
-if(!calm.matches)H.forEach(a=>fetch(a.dataset.v).then(r=>r.ok?r.blob():null).then(b=>{if(b)a.v=URL.createObjectURL(b)}).catch(()=>{}));
-H.forEach((a,i)=>a.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||calm.matches||!a.v)return;e.preventDefault();if(busy)return;busy=1;
-const go=()=>{if(busy!==1)return;busy=2;V.classList.add('leaving');setTimeout(()=>{busy=0;location.hash=a.hash},300)};
-const t=setTimeout(go,2200);Z.style.setProperty('--z',i?'78%':'24%');Z.src=a.v;Z.onplaying=()=>V.classList.add('zooming');Z.onended=()=>{clearTimeout(t);go()};Z.play().catch(()=>{clearTimeout(t);go()})});
+/* 표지: 커서를 대면 그 탐정에게 다가가고, 누르면 내용으로 넘어간다 */
+const V=$('#cover'),L=$('#loop'),X=$('#shots'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,mouse=matchMedia('(hover:hover)').matches;
+const D={};/* 받아 둔 장면 */
+const load=k=>fetch(`img/${k}.mp4?v=4`).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{const v=document.createElement('video');v.muted=v.playsInline=true;v.preload='auto';v.loop=k[0]==='h';v.src=URL.createObjectURL(b);X.append(v);v.oncanplay=()=>{v.oncanplay=null;D[k]=v;move()}}).catch(()=>{});
+let at='',want='',run=null,leave='',seq=0;
+/* 새 장면의 첫 그림이 준비된 뒤에 바꿔 깜빡이지 않게 한다 */
+const play=(v,end)=>{const n=++seq;v.currentTime=0;v.playbackRate=1;v.onended=end||null;const on=()=>{if(n!==seq)return;$$('video',X).forEach(x=>{x.classList.toggle('cur',x===v);if(x!==v)x.pause()})};
+v.requestVideoFrameCallback?v.requestVideoFrameCallback(on):v.onplaying=on;v.play().catch(()=>{if(n===seq&&end)end()})};
+const out=()=>{const h=leave;if(!h||V.classList.contains('leaving'))return;V.classList.add('leaving');setTimeout(()=>{location.hash=h},300)};
+const move=()=>{if(run){if(run.to!==want)run.v.playbackRate=1.8;return}
+if(at===want){if(leave&&at)return out();if(at){const v=D['hold_'+at];if(v&&!v.classList.contains('cur'))play(v)}else{seq++;$$('video',X).forEach(v=>v.classList.remove('cur'))}return}
+const v=D[at&&want?'pick_'+at+want:at?'back_'+at:'pick_'+want];if(!v)return;
+const to=want;run={v,to};if(to)V.dataset.on=to;else delete V.dataset.on;play(v,()=>{if(!run||run.v!==v)return;run=null;at=to;move()})};
+const rest=()=>{seq++;at=want=leave='';run=null;delete V.dataset.on;V.classList.remove('leaving');$$('video',X).forEach(v=>{v.pause();v.classList.remove('cur')});if(!calm&&document.body.classList.contains('home'))L.play().catch(()=>{});else L.pause()};
+if(!calm)(mouse?['pick_a','pick_b','hold_a','hold_b','pick_ab','pick_ba','back_a','back_b']:['pick_a','pick_b']).forEach(load);
+let tm;const aim=(k,ms)=>{clearTimeout(tm);tm=setTimeout(()=>{if(!leave){want=k;move()}},ms)};
+$$('.half').forEach(a=>{const k=a.dataset.k;
+/* 스쳐 지나갈 때는 움직이지 않도록 잠깐 기다린다 */
+a.onpointerenter=e=>{if(e.pointerType==='mouse')aim(k,90)};a.onpointerleave=e=>{if(e.pointerType==='mouse')aim('',160)};
+a.onfocus=()=>{if(a.matches(':focus-visible'))aim(k,0)};a.onblur=()=>aim('',160);
+a.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||calm||!D['pick_'+k])return;e.preventDefault();if(leave)return;clearTimeout(tm);leave=a.hash;want=k;
+/* 이미 다가가 있으면 바로, 아니면 다가간 뒤 넘어간다 */
+move();setTimeout(()=>{if(leave===a.hash)out()},2200)}});
 addEventListener('hashchange',()=>{show();rest()});show();rest();
 /* 책상 */
 const C=[
