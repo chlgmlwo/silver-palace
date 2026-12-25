@@ -4,7 +4,7 @@
 <meta name="claude:search" content="실버 팰리스를 역기획하고 신규 콘텐츠 '탐정 사무소 의뢰'를 제안하는 게임 기획 포트폴리오 사이트. 게임의 탐정 선택 장면으로 만든 표지에서 역기획과 신규 콘텐츠 중 하나를 고르고, 메뉴로 추리 분석, 맵 분석, 유저 반응, 제안, 의뢰 진행, 제작과 검토를 오가며 읽고, 엔딩 갈림길과 의뢰서 고르기, 관찰 표식 비교를 직접 눌러 볼 수 있다. 밤하늘 보라와 은빛 바탕에 게임 화면을 크게 쓴다.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;800&display=swap">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 </head><body>
 <header><a class="logo" href="#cover"><img src="img/logo.svg" alt="실버 팰리스, 표지로"><span id="pn"></span></a>
 <nav aria-label="목차"><div data-p="a"><a href="#game">플레이 기록</a><a href="#story">메인 스토리</a><a href="#case">기이 사건</a><a href="#map">맵과 퍼즐</a><a href="#clue">맵 속 추리</a><a href="#voice">유저 반응</a><a href="#result">결론</a></div><div data-p="b"><a href="#idea">제안</a><a href="#play">의뢰 진행</a><a href="#make">제작과 검토</a></div><a class="gap" href="#source">자료</a></nav>
@@ -36,7 +36,7 @@
 <div class="now" aria-live="polite"><h2></h2><p></p><div class="judge"><b>직접 판단하는 것</b><span></span></div></div></div></div>
 <div class="track" id="l1"></div>
 <div class="body">
-<div class="duo"><div><h2>단서판에는 남는 단서가 없다</h2><p>녹화한 사건 세 개에서 칸과 단서의 수를 세어 보니 모두 같았습니다. 틀린 단서는 보관함으로 돌아와서, 다 넣다 보면 완성됩니다.</p></div><div class="cards" id="cards"></div></div>
+<div class="duo"><div><h2>단서판에는 남는 단서가 없다</h2><p>메인 스토리 사건 다섯 개의 단서판을 다시 열어 보니, 단서 보관함이 모두 비어 있었습니다. 칸 수만큼만 단서를 주고, 틀린 단서는 보관함으로 돌려보내서 다 넣다 보면 완성됩니다.</p></div><div class="cards" id="cards"></div></div>
 <div class="duo"><div><h2>중요한 순간은 전용 컷신으로 보여 준다</h2><p>전투가 끝나거나 사건의 정체가 드러나는 순간마다 컷신이 나옵니다. 조사하던 흐름이 그대로 이야기로 이어집니다.</p></div><figure><video src="img/cut.mp4" poster="img/cut.jpg" controls muted loop playsinline preload="none" aria-label="늑대인간과의 전투를 끝내는 컷신"></video><figcaption>늑대인간과의 전투를 끝내는 컷신</figcaption></figure></div>
 <div class="duo"><div><h2>왜 이렇게 만들었을까</h2></div><div class="text"><p>메인 스토리는 모든 유저가 지나가는 길입니다. 추리에서 막히면 이야기를 못 보고 그만둘 수 있습니다. 그래서 틀리기 어렵게 만들고, 단서판은 지금까지의 이야기를 정리하는 곳으로 쓴 것으로 보입니다.</p><p>대신 추리를 기대한 유저에게는 답이 정해져 있다는 느낌을 줍니다. 이 아쉬움을 기이 사건이 채워 줍니다.</p></div></div>
 </div></section>
@@ -45,10 +45,13 @@
 <div class="lead"><h1>기이 사건은 단서 한 장이 엔딩을 바꾼다</h1><p>‘되살아난 시체의 수수께끼’를 직접 완성한 단서판입니다. 앞부분은 모두 같고, 갈림길 두 곳에서 엔딩이 정해집니다. 아래에서 단서를 골라 보세요. 결말이 나옵니다.</p></div>
 <div class="table"><div class="wide"><img src="img/board.jpg" alt="완성한 되살아난 시체의 수수께끼 단서판"><i class="mk m2"><em>두 번째 갈림길</em></i><i class="mk m3"><em>엔딩</em></i></div></div>
 <div class="fork"><div><h3>첫 번째 갈림길</h3><div class="pick" id="f1"><button aria-pressed="false">흡혈귀 의식</button><button aria-pressed="true">상처의 원인</button></div></div><div><h3>두 번째 갈림길</h3><div class="pick" id="f2"><button aria-pressed="true">지킬의 증언</button><button aria-pressed="false">퍼소의 신체 상태</button></div></div><div class="end" id="fend" aria-live="polite"></div></div>
-<p class="foot">판의 모양과 ‘배수진을 친 죄인’은 직접 확인했습니다. 다른 두 갈래의 단서 이름은 공략을 참고해 게임 표기와 다를 수 있습니다.</p>
+<p class="foot">엔딩 3개를 모두 모은 판입니다. 다른 두 엔딩으로 가는 단서는 공략을 참고해 적었습니다.</p>
 <div class="body">
-<div class="duo"><div><h2>같은 단서판, 다른 규칙</h2><p>메인 스토리와 같은 판을 쓰지만, 틀린 단서를 다루는 방식이 다릅니다.</p></div><table><thead><tr><td></td><th scope="col">메인 스토리</th><th scope="col">기이 사건</th></tr></thead><tbody><tr><th scope="row">놓을 단서</th><td>빈칸 수와 똑같이 준다</td><td>갈림길에서 하나를 고른다</td></tr><tr><th scope="row">틀린 단서</th><td>보관함으로 돌아온다</td><td>받아 주고 다른 엔딩으로 간다</td></tr><tr><th scope="row">엔딩</th><td>1개</td><td>3개</td></tr><tr><th scope="row">다시 하기</th><td>없다</td><td>판을 비우고 다시 추론한다</td></tr></tbody></table></div>
-<div class="duo"><div><h2>가장 재미있었던 이유</h2><p>신규 콘텐츠는 이 세 가지를 그대로 가져갑니다.</p></div><dl class="why"><div><dt>틀릴 수 있다</dt><dd>틀릴 수 있어야 맞혔을 때 내가 풀었다는 느낌이 듭니다. 기이 사건은 내 결론을 그대로 받아 줍니다.</dd></div><div><dt>틀려도 손해가 아니다</dt><dd>일반 엔딩에도 따로 만든 이야기가 있고 수집 기록에 남습니다. 실패가 아니라 모으는 재미가 됩니다.</dd></div><div><dt>무엇이 결과를 바꿨는지 안다</dt><dd>앞의 추리는 같고 갈림길의 단서만 다릅니다. 다시 할 때 어디를 바꿀지 바로 보입니다.</dd></div></dl></div>
+<div class="duo"><div><h2>같은 단서판, 다른 규칙</h2><p>메인 스토리와 같은 판을 쓰지만, 틀린 단서를 다루는 방식이 다릅니다.</p></div><table><thead><tr><td></td><th scope="col">메인 스토리</th><th scope="col">기이 사건</th></tr></thead><tbody><tr><th scope="row">놓을 단서</th><td>빈칸 수와 똑같이 준다</td><td>빈칸보다 많이 줘서 골라야 한다</td></tr><tr><th scope="row">틀린 단서</th><td>보관함으로 돌아온다</td><td>받아 주고 다른 엔딩으로 간다</td></tr><tr><th scope="row">엔딩</th><td>1개</td><td>3개</td></tr><tr><th scope="row">다시 하기</th><td>없다</td><td>판을 비우고 다시 추론한다</td></tr></tbody></table></div>
+<div><div class="lead in"><h2>단서가 남는 사건은 모두 엔딩이 갈린다</h2><p>지금까지 푼 단서판 14개의 보관함을 모두 열어 봤습니다. 단서가 남은 6개는 전부 엔딩이 여러 개였고, 남지 않은 8개는 전부 하나였습니다. 틀린 단서까지 줘야 직접 고를 일이 생깁니다.</p></div>
+<div class="twin"><figure><img src="img/box_empty.jpg" alt="왕립 은행 도난 사건 단서판. 단서 보관함에 단서 없음이라고 적혀 있다"><figcaption>메인 스토리 ‘왕립 은행 도난 사건’: 남은 단서 없음</figcaption></figure><figure><img src="img/box_left.jpg" alt="되살아난 시체의 수수께끼 단서판. 단서 보관함에 쓰지 않은 단서가 줄지어 있다"><figcaption>기이 사건 ‘되살아난 시체의 수수께끼’: 쓰지 않은 단서가 남아 있다</figcaption></figure></div>
+<table class="data boards"><thead><tr><th scope="col">콘텐츠</th><th scope="col">열어 본 사건</th><th scope="col">남은 단서</th><th scope="col">엔딩</th></tr></thead><tbody><tr><th scope="row">메인 스토리</th><td>5개 전부</td><td>없음</td><td>하나</td></tr><tr><th scope="row">숨겨진 일화</th><td>개 수인 소문</td><td>없음</td><td>하나</td></tr><tr><th scope="row">미스터리 사건집</th><td>로른의 고민, 빗속에서 온 자</td><td>없음</td><td>하나</td></tr><tr class="hit"><th scope="row">미스터리 사건집</th><td>사랑의 이름으로, 식사 사이, 수로의 기적, 수로의 유령, 사라진 그림자</td><td>1~3장</td><td>2개</td></tr><tr class="hit"><th scope="row">기이 사건</th><td>되살아난 시체의 수수께끼</td><td>5장 이상</td><td>3개</td></tr></tbody></table></div>
+<div class="duo"><div><h2>가장 재미있었던 이유</h2><p>신규 콘텐츠는 이 세 가지를 그대로 가져갑니다.</p></div><dl class="why"><div><dt>틀릴 수 있다</dt><dd>틀릴 수 있어야 맞혔을 때 내가 풀었다는 느낌이 듭니다. 기이 사건은 내 결론을 그대로 받아 줍니다.</dd></div><div><dt>틀려도 손해가 아니다</dt><dd>일반 엔딩에도 따로 만든 이야기가 있고 수집 기록에 남습니다. 실패가 아니라 모으는 재미가 됩니다.</dd></div><div><dt>무엇이 결과를 바꿨는지 안다</dt><dd>앞의 추리는 같고 갈림길의 단서만 다릅니다. 다 푼 판에는 ‘사고 분기점’ 표시까지 있어, 다시 할 때 어디를 바꿀지 보입니다.</dd></div></dl></div>
 <div class="duo"><div><h2>데이터로 옮겨 보면</h2><p>한 칸이 받아 주는 단서가 하나면 메인 스토리, 여럿이면 기이 사건이 됩니다. 같은 구조로 둘 다 만들 수 있습니다.</p><p class="tiny">실제 내부 구조가 아니라 화면을 보고 직접 짜 본 것입니다.</p></div><table class="data"><thead><tr><th scope="col">표</th><th scope="col">담는 내용</th><th scope="col">‘되살아난 시체’의 예</th></tr></thead><tbody><tr><th scope="row">단서</th><td>이름, 그림, 설명, 얻는 곳</td><td>퍼소의 신체 상태</td></tr><tr><th scope="row">칸 묶음</th><td>질문, 칸 수, 받아 주는 단서, 열리는 조건</td><td>두 번째 갈림길: 칸 1개, 받아 주는 단서 2장</td></tr><tr><th scope="row">연결</th><td>칸 묶음과 놓은 단서에 따라 갈 곳</td><td>지킬의 증언을 놓으면 ‘배수진을 친 죄인’</td></tr><tr><th scope="row">엔딩</th><td>이름, 진엔딩 여부, 회고 글, 수집 여부</td><td>3개 중 진엔딩 1개</td></tr></tbody></table></div>
 </div></section>
 
@@ -67,7 +70,7 @@
 <div class="track three" id="l2"></div>
 <div class="body">
 <div class="duo"><div><h2>40분을 찾아도 나오지 않았다</h2><p>공략에 나온 장소를 시간대까지 바꿔 가며 돌았지만 숨겨진 일화의 단서는 하나도 나오지 않았습니다. 서브 퀘스트 ‘식사 사이’를 먼저 끝내야 열리는 콘텐츠였고, 이 조건을 알려 주는 안내는 찾지 못했습니다.</p></div><figure><video src="img/unlock.mp4" poster="img/unlock.jpg" controls muted loop playsinline preload="none" aria-label="숨겨진 일화 단서판이 처음 열리는 장면"></video><figcaption>‘식사 사이’를 끝낸 순간 처음 열린 숨겨진 일화</figcaption></figure></div>
-<div class="duo"><div><h2>결론을 직접 고르는 추리는 어디에 있나</h2><p>엔딩이 갈리는 추리는 사건 단서판과 서브 퀘스트에 있고, 거리를 돌아다니며 만나는 추리는 답이 하나였습니다.</p><p class="tiny">팬 사이트 <a href="https://tooltip.gg">tooltip.gg</a>의 퀘스트 목록 136개를 기준으로 골랐습니다. 공식 자료가 아닙니다. 메인 스토리와 기이 사건은 모두 해 봤고, 나머지는 일부만 해 봤습니다.</p></div><table class="data"><thead><tr><th scope="col">콘텐츠</th><th scope="col">만나는 방법</th><th scope="col">결론을 직접 고르나</th></tr></thead><tbody><tr><th scope="row">메인 스토리</th><td>이야기 진행</td><td>아니요. 정답 하나</td></tr><tr class="hit"><th scope="row">기이 사건</th><td>사건 단서판</td><td>예. 엔딩이 갈린다</td></tr><tr class="hit"><th scope="row">미스터리 사건집 17개</th><td>서브 퀘스트</td><td>예. 엔딩이 갈린다</td></tr><tr><th scope="row">숨겨진 일화 3개</th><td>거리 탐색</td><td>아니요</td></tr><tr><th scope="row">수수께끼로 장소 찾기 2개</th><td>거리 탐색</td><td>아니요</td></tr></tbody></table></div>
+<div class="duo"><div><h2>결론을 직접 고르는 추리는 어디에 있나</h2><p>엔딩이 갈리는 추리는 사건 단서판과 서브 퀘스트에 있고, 거리를 돌아다니며 만나는 추리는 답이 하나였습니다.</p><p class="tiny">팬 사이트 <a href="https://tooltip.gg">tooltip.gg</a>의 퀘스트 목록 136개를 기준으로 골랐습니다. 공식 자료가 아닙니다. 메인 스토리와 기이 사건은 모두 해 봤고, 나머지는 일부만 해 봤습니다.</p></div><table class="data"><thead><tr><th scope="col">콘텐츠</th><th scope="col">만나는 방법</th><th scope="col">결론을 직접 고르나</th></tr></thead><tbody><tr><th scope="row">메인 스토리</th><td>이야기 진행</td><td>아니요. 정답 하나</td></tr><tr class="hit"><th scope="row">기이 사건</th><td>사건 단서판</td><td>예. 엔딩이 갈린다</td></tr><tr class="hit"><th scope="row">미스터리 사건집 17개</th><td>서브 퀘스트</td><td>사건마다 다르다. 해 본 7개 중 5개는 엔딩이 갈린다</td></tr><tr><th scope="row">숨겨진 일화 3개</th><td>거리 탐색</td><td>아니요</td></tr><tr><th scope="row">수수께끼로 장소 찾기 2개</th><td>거리 탐색</td><td>아니요</td></tr></tbody></table></div>
 <div class="duo"><div><h2>맵에 필요한 것</h2></div><dl class="why"><div><dt>내 판단이 결과를 바꾸는 활동</dt><dd>비슷한 활동의 수를 늘리는 것만으로는 풀리지 않는다고 봤습니다.</dd></div><div><dt>답을 먼저 말하지 않는 조사</dt><dd>마커와 대사가 추리를 대신하지 않아야 합니다.</dd></div><div><dt>분명한 시작</dt><dd>어디서 어떻게 시작하는지 알 수 있어야 합니다.</dd></div></dl></div>
 </div></section>
 
@@ -85,7 +88,7 @@
 <section id="result" class="nx" data-p="a" data-t="결론">
 <div class="lead"><h1>분석에서 찾은 단서, 기획으로 이어진 결론</h1><p>왼쪽은 분석에서 알게 된 것이고, 오른쪽은 신규 콘텐츠 ‘탐정 사무소 의뢰’에 담은 규칙입니다.</p></div>
 <div class="proof">
-<a class="card" href="#case"><img src="img/board_tour.jpg" alt=""><span><b>기이 사건</b>단서를 놓는 대로 엔딩이 갈릴 때 가장 재미있었다</span></a><i></i><a class="rule" href="#play">진엔딩 하나와 일반 엔딩 둘로 갈린다</a>
+<a class="card" href="#case"><img src="img/board_tour.jpg" alt=""><span><b>기이 사건</b>단서를 놓는 대로 엔딩이 갈릴 때 가장 재미있었다</span></a><i></i><a class="rule" href="#play">단서를 칸보다 많이 주고, 진엔딩 하나와 일반 엔딩 둘로 갈린다</a>
 <a class="card" href="#map"><img src="img/pz1.jpg" alt=""><span><b>맵과 퍼즐</b>장소가 달라도 하는 일이 같았다</span></a><i></i><a class="rule" href="#play">도시의 장소, 인물, 물건을 조사하고 사건마다 트릭을 다르게 한다</a>
 <a class="card" href="#clue"><img src="img/riddle_marker.jpg" alt=""><span><b>맵 속 추리</b>게임이 먼저 답을 알려 줬다</span></a><i></i><a class="rule" href="#play">관찰 표식을 없애고, 무엇이 단서인지도 알려 주지 않는다</a>
 <a class="card" href="#voice"><img src="img/city.jpg" alt=""><span><b>유저 반응</b>직접 추리하는 느낌이 약하다는 의견이 많았다</span></a><i></i><a class="rule" href="#play">찾은 단서로 직접 결론을 내리고, 틀려도 그대로 엔딩까지 간다</a>
@@ -132,9 +135,9 @@
 </section>
 
 <section id="source" class="nx" data-t="자료">
-<div class="body solo"><h1>자료</h1><table class="stack"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>플레이</td><td>1.0 PC판, 출시일부터 약 40시간. 메인 스토리와 기이 사건 추론은 100% 끝냈고, 시간과 단서 수는 녹화한 사건에서 셌습니다.</td></tr><tr><td>유저 의견</td><td>331개. 커뮤니티 126개, 구글 플레이 84개, 유튜브 121개. 12월 21~24일 수집</td></tr><tr><td>모은 방법</td><td>구글 플레이는 관련성순 리뷰 1,000개, 유튜브는 조회수가 많은 리뷰 영상 4개의 댓글 1,730개에서 관련 단어가 있는 글을 읽고 분류했습니다. 본문의 의견은 원문을 짧게 줄인 것입니다.</td></tr><tr><td>한계</td><td>전체 유저의 비율이 아닙니다. 유튜브는 영상 분위기에 따라 쏠립니다. 추리가 아쉽다는 유튜브 의견 29개 중 17개가 한 영상에서 나왔고, 다른 한 영상에는 게임 설치 링크가 고정되어 있었습니다. 개발 의도는 공식 자료가 아니라 플레이한 내용으로 추측했습니다.</td></tr><tr><td>화면</td><td>게임 화면은 모두 직접 플레이하며 찍었고, 로고는 공식 사이트의 것입니다. 권리는 Elementa에 있으며, 이 사이트는 Elementa와 관계없는 개인 포트폴리오입니다.</td></tr></tbody></table></div>
+<div class="body solo"><h1>자료</h1><table class="stack"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>플레이</td><td>1.0 PC판, 출시일부터 약 40시간. 메인 스토리와 기이 사건 추론은 100% 끝냈고, 시간은 녹화에서 쟀고, 단서 수는 다 푼 단서판 14개를 다시 열어 셌습니다.</td></tr><tr><td>유저 의견</td><td>331개. 커뮤니티 126개, 구글 플레이 84개, 유튜브 121개. 12월 21~24일 수집</td></tr><tr><td>모은 방법</td><td>구글 플레이는 관련성순 리뷰 1,000개, 유튜브는 조회수가 많은 리뷰 영상 4개의 댓글 1,730개에서 관련 단어가 있는 글을 읽고 분류했습니다. 본문의 의견은 원문을 짧게 줄인 것입니다.</td></tr><tr><td>한계</td><td>전체 유저의 비율이 아닙니다. 유튜브는 영상 분위기에 따라 쏠립니다. 추리가 아쉽다는 유튜브 의견 29개 중 17개가 한 영상에서 나왔고, 다른 한 영상에는 게임 설치 링크가 고정되어 있었습니다. 개발 의도는 공식 자료가 아니라 플레이한 내용으로 추측했습니다.</td></tr><tr><td>화면</td><td>게임 화면은 모두 직접 플레이하며 찍었고, 로고는 공식 사이트의 것입니다. 권리는 Elementa에 있으며, 이 사이트는 Elementa와 관계없는 개인 포트폴리오입니다.</td></tr></tbody></table></div>
 </section>
 <a class="next" id="next" href="#story"></a>
 </main>
-<script src="app.js?v=10"></script>
+<script src="app.js?v=11"></script>
 </body></html>
