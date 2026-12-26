@@ -190,3 +190,6 @@ header,.lead,.track,.body,.graph,.proof,.nx .fork,.nx .foot,.next,.pad,.night,.b
 .tree img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:50% 30%}.nx .tree b:not(.t0){padding:7px 7px 9px;width:78%}.tree b span{display:block;padding:7px 7px 0}
 .nx .late{margin-top:44px}.nx .slot{margin-top:34px}.slot img{height:auto}
 @media(max-width:760px){.nx .tree b:not(.t0){width:92%;padding:4px 4px 6px}.tree b span{padding:5px 2px 0}}
+/* 사건: 보관함 설명과 재미 이유 */
+.nx .twin figcaption{color:var(--mist);font-size:15px;line-height:1.6}.nx .twin figcaption b{display:block;color:#fff;font-weight:600}
+.joy img{height:auto}.nx .joy li,.nx .joy li:last-child{padding-bottom:16px}.nx .joy p b{font-size:26px}@media(min-width:761px){.joy .pic .hand{font-size:21px}}
