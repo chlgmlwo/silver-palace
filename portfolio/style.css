@@ -186,3 +186,7 @@ header,.lead,.track,.body,.graph,.proof,.nx .fork,.nx .foot,.next,.pad,.night,.b
 @media(max-width:1180px){.nx #sample{grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:44px}}
 @media(max-width:900px){.nx #sample{grid-template-columns:minmax(0,1fr);gap:28px}.nx .snap figcaption{font-size:23px}}
 .nx .snap::before{top:-13px}
+/* 기이 사건 갈림길 그림 */
+.tree img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:50% 30%}.nx .tree b:not(.t0){padding:7px 7px 9px;width:78%}.tree b span{display:block;padding:7px 7px 0}
+.nx .late{margin-top:44px}.nx .slot{margin-top:34px}.slot img{height:auto}
+@media(max-width:760px){.nx .tree b:not(.t0){width:92%;padding:4px 4px 6px}.tree b span{padding:5px 2px 0}}
